@@ -65,7 +65,7 @@ window.tkdBeltFigure=function(v,size){
  var hasWhite=(c1===C.white||c2===C.white),edge=hasWhite?'rgba(60,52,40,.24)':'rgba(0,0,0,.16)';
  var k1='#ffffff',k2='#eeebe4',kEdge='rgba(60,52,40,.16)';
  if(b.key==='품띠'){k1=C.red;k2=C.black;kEdge='none'}else if(b.key==='검은띠'){k1='#2b2b2b';k2='#1b1716';kEdge='none'}
- var body='M48 14 60 19 72 14 86 19 108 64 95 71 88 50 89 106 31 106 32 50 25 71 12 64 34 19Z';
+ var body='M47 16 60 23 73 16 85 19 110 51 98 64 85 42 84 60 92 97 28 97 36 60 35 42 22 64 10 51 35 19Z';
  function half(n,a,c){return '<linearGradient id="'+id+n+'" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="'+a+'"/><stop offset=".5" stop-color="'+c+'"/></linearGradient>'}
  function ke(){return kEdge!=='none'?' stroke="'+kEdge+'" stroke-width=".8" stroke-linejoin="round"':''}
  return '<svg class="tkd-belt-figure" viewBox="0 0 120 120" width="'+size+'" height="'+size+'" role="img" aria-label="'+esc(b.key)+' 도복">'
@@ -76,20 +76,20 @@ window.tkdBeltFigure=function(v,size){
  +half('v',c1,c2)
  +'<clipPath id="'+id+'c"><path d="'+body+'"/></clipPath></defs>'
  // 몸판 + 아래로 내려온 소매
- +'<path d="'+body+'" fill="url(#'+id+'a)" stroke="rgba(60,52,40,.12)" stroke-width="1" stroke-linejoin="round"/>'
+ +'<path d="'+body+'" fill="url(#'+id+'a)" stroke="rgba(60,52,40,.28)" stroke-width="1" stroke-linejoin="round"/>'
  +'<g clip-path="url(#'+id+'c)">'
- +'<path d="M72 14 86 19 108 64 95 71 88 50 89 106 47 106 51 62Z" fill="url(#'+id+'b)"/>'
- +'<path d="M72 14 51 62 47 106 43 106 47 62 68 14Z" fill="url(#'+id+'s)"/>'
- +'<path d="M32 50 34 30M88 50 86 30" stroke="rgba(60,52,40,.12)" stroke-width="1"/>'
- +'<rect x="28" y="68" width="64" height="4" fill="#000" opacity=".07"/>'
+ +'<path d="M73 16 85 19 110 51 98 64 85 42 84 60 92 97 46 97 52 60Z" fill="url(#'+id+'b)"/>'
+ +'<path d="M73 16 52 60 46 97 42 97 48 60 69 16Z" fill="url(#'+id+'s)"/>'
+ +'<path d="M35 42 36 22M85 42 84 22M22 64 10 51M98 64 110 51" stroke="rgba(60,52,40,.16)" stroke-width="1"/>'
+ +'<rect x="28" y="68" width="64" height="4" fill="#000" opacity=".08"/>'
  +'</g>'
  // 깃
- +'<path d="M48 14 53 14 63 36 60.5 39Z" fill="'+k2+'"'+ke()+'/>'
- +'<path d="M67 14 72 14 51.5 61 46 61Z" fill="'+k1+'"'+ke()+'/>'
- +(b.key==='품띠'?'<path d="M69.5 14 72 14 51.5 61 48.8 61Z" fill="'+k2+'"/>':'')
+ +'<path d="M47 16 53 16 64 37 61 41Z" fill="'+k2+'"'+ke()+'/>'
+ +'<path d="M67 16 73 16 52.5 59 46.5 59Z" fill="'+k1+'"'+ke()+'/>'
+ +(b.key==='품띠'?'<path d="M70 16 73 16 52.5 59 49.5 59Z" fill="'+k2+'"/>':'')
  // 띠
- +'<rect x="31" y="59" width="58" height="10" fill="url(#'+id+'v)"/>'
- +'<rect x="31" y="59" width="58" height="10" fill="none" stroke="'+edge+'" stroke-width=".8"/>'
+ +'<rect x="35.5" y="58" width="49" height="10" fill="url(#'+id+'v)"/>'
+ +'<rect x="35.5" y="58" width="49" height="10" fill="none" stroke="'+edge+'" stroke-width=".8"/>'
  // 꼬리
  +'<path d="M54.5 70 57.5 70 52.8 94.6 49.3 94Z" fill="'+c1+'"/><path d="M57.5 70 60.5 70 56.3 95.2 52.8 94.6Z" fill="'+c2+'"/>'
  +'<path d="M54.5 70 60.5 70 56.3 95.2 49.3 94Z" fill="none" stroke="'+edge+'" stroke-width=".8" stroke-linejoin="round"/>'
