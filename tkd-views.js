@@ -9,6 +9,7 @@ function tkdLadder(v){
   return '<span class="'+(k<i?'on':k===i?'on cur':'')+'" style="--b1:'+b.c[0]+';--b2:'+b.c[1]+'"></span>'}).join('')+'</div>';
 }
 function tkdDaysUntil(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return null;var t=new Date(today()+'T00:00:00'),x=new Date(d+'T00:00:00');return Math.round((x-t)/864e5)}
+function tkdKoDateY(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return d||'';return d.slice(0,4)+'년 '+tkdKoDate(d)}
 function tkdKoDate(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return d||'';return Number(d.slice(5,7))+'월 '+Number(d.slice(8,10))+'일'}
 function tkdMonthClassDays(x){
  var m=MONTH(),t=today(),n=0;
@@ -67,9 +68,9 @@ function tkdParentGrowthV9(x,history){
   var title=h.detail?((h.after||'승급')+', '+h.detail+(h.detail.indexOf('급수 변경')>=0&&h.beforeGrade!==undefined?' ('+(h.beforeGrade||'미입력')+'급에서 '+(h.afterGrade||'미입력')+'급)':'')):((h.after||'승급')+(bi?' '+bi.grade:'')+' 승급');
   var c=bi?bi.c:['#e6e4df','#e6e4df'];
   return '<li class="v9-tl'+(cur?' cur':'')+'"><span class="v9-tl-mark" aria-hidden="true" style="--b1:'+c[0]+';--b2:'+c[1]+'"></span>'
-   +'<div class="v9-tl-body">'+(cur?'<div class="v9-stage s">'+tkdBeltFigure(name,64)+'</div>':'')+'<div><p class="v9-tl-title">'+esc(title)+'</p><p class="v9-sub">'+esc(h.date?tkdKoDate(h.date)+' '+h.date.slice(0,4):'날짜 미입력')+(h.before&&h.after?', '+esc(h.before)+'에서 '+esc(h.after):'')+'</p></div></div></li>';
+   +'<div class="v9-tl-body">'+(cur?'<div class="v9-stage s">'+tkdBeltFigure(name,64)+'</div>':'')+'<div><p class="v9-tl-title">'+esc(title)+'</p><p class="v9-sub">'+esc(h.date?tkdKoDateY(h.date):'날짜 미입력')+(h.before&&h.after?', '+esc(h.before)+'에서 '+esc(h.after):'')+'</p></div></div></li>';
  }).join('');
- var joined='<li class="v9-tl"><span class="v9-tl-mark" aria-hidden="true" style="--b1:#fff;--b2:#fff"></span><div class="v9-tl-body"><div><p class="v9-tl-title">입관</p><p class="v9-sub">'+esc(x.joined?tkdKoDate(x.joined)+' '+x.joined.slice(0,4):'입관일 미입력')+'</p></div></div></li>';
+ var joined='<li class="v9-tl"><span class="v9-tl-mark" aria-hidden="true" style="--b1:#fff;--b2:#fff"></span><div class="v9-tl-body"><div><p class="v9-tl-title">입관</p><p class="v9-sub">'+esc(x.joined?tkdKoDateY(x.joined):'입관일 미입력')+'</p></div></div></li>';
  return '<div class="v9">'
  +'<h2 class="v9-title">성장 기록</h2>'
  +'<p class="v9-lead">'+esc([since,i>=0?(TKD_ORD[i]||(i+1))+' 번째 띠를 맸어요':''].filter(Boolean).join(', '))+'</p>'
