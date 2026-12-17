@@ -51,6 +51,19 @@ window.tkdBeltAutoGrade=function(sel){
  if(!b||!f)return;var n=parseInt(b.grade,10);
  if(/급$/.test(b.grade)&&n)f.value=n;
 };
+// 띠 고르기: 14개 띠 색 상자(관원 정보 입력·수정)
+window.tkdBeltPicker=function(cur){
+ var hit=find(cur);
+ return '<div class="v9-beltgrid" role="group" aria-label="띠 선택">'+BELTS.map(function(b){
+  var on=hit&&hit.key===b.key;
+  return '<button type="button" class="v9-beltbtn'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="tkdPickBelt(this,\''+b.key+'\')"><i style="--b1:'+b.c[0]+';--b2:'+b.c[1]+'"></i><span>'+b.name+'</span></button>';
+ }).join('')+'</div>';
+};
+window.tkdPickBelt=function(btn,key){
+ var form=btn.closest('form'),sel=form&&form.elements.belt;if(!sel)return;
+ sel.value=key;sel.dispatchEvent(new Event('change',{bubbles:true}));
+ btn.parentNode.querySelectorAll('.v9-beltbtn').forEach(function(x){var on=x===btn;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+};
 // 목록·표에 쓰는 작은 띠 표시
 window.tkdBeltChip=function(v){
  var b=find(v);
