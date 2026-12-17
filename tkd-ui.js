@@ -58,24 +58,42 @@ window.tkdBeltChip=function(v){
  var c=b?b.c:['#e6e4df','#e6e4df'];
  return '<span class="tkd-belt-chip"><i style="--b1:'+c[0]+';--b2:'+c[1]+'"></i>'+esc(v)+'</span>';
 };
-// 도복 + 띠 그림
+// 도복 + 띠 그림 (v8.1: 여밈 깃·띠 박음질·매듭을 살린 도복)
 var seq=0;
 window.tkdBeltFigure=function(v,size){
  size=size||64;var b=find(v)||BELTS[0],c1=b.c[0],c2=b.c[1],id='tkdb'+(++seq);
- var line='#d6d2ca',edge=(c1===C.white||c2===C.white)?'#cfc9bd':'rgba(0,0,0,.18)';
- return '<svg class="tkd-belt-figure" viewBox="0 0 64 64" width="'+size+'" height="'+size+'" role="img" aria-label="'+esc(b.key)+' 도복">'
- +'<defs><linearGradient id="'+id+'v" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="'+c1+'"/><stop offset=".5" stop-color="'+c2+'"/></linearGradient>'
- +'<linearGradient id="'+id+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#efede8"/></linearGradient></defs>'
- +'<path d="M22 7 32 13 42 7 54 12 61 37 52 40 48 25 48 58 16 58 16 25 12 40 3 37 10 12Z" fill="url(#'+id+'s)" stroke="'+line+'" stroke-width="1.2" stroke-linejoin="round"/>'
- +'<path d="M22 7 32 30 42 7" fill="none" stroke="'+line+'" stroke-width="1.2" stroke-linejoin="round"/>'
- +'<path d="M42 7 26 36" fill="none" stroke="'+line+'" stroke-width="1.2"/>'
- +'<rect x="16" y="34.5" width="32" height="8" fill="url(#'+id+'v)" stroke="'+edge+'" stroke-width=".8"/>'
- // 꼬리: 띠 길이 방향으로 반을 나눠 바깥쪽 c1, 안쪽 c2 (두 색 띠가 위아래로 나뉜 모습 그대로)
- +'<path d="M29.5 41.5 31 41.75 27 56 25 55.5Z" fill="'+c1+'"/><path d="M31 41.75 32.5 42 29 56.5 27 56Z" fill="'+c2+'"/>'
- +'<path d="M29.5 41.5 32.5 42 29 56.5 25 55.5Z" fill="none" stroke="'+edge+'" stroke-width=".8" stroke-linejoin="round"/>'
- +'<path d="M34.5 41.5 33 41.75 37 56 39 55.5Z" fill="'+c1+'"/><path d="M33 41.75 31.5 42 35 56.5 37 56Z" fill="'+c2+'"/>'
- +'<path d="M34.5 41.5 31.5 42 35 56.5 39 55.5Z" fill="none" stroke="'+edge+'" stroke-width=".8" stroke-linejoin="round"/>'
- +'<rect x="28.5" y="33.5" width="7" height="10" rx="1.5" fill="url(#'+id+'v)" stroke="'+edge+'" stroke-width=".8"/>'
+ var hasWhite=(c1===C.white||c2===C.white),edge=hasWhite?'#c9c3b6':'rgba(0,0,0,.22)',line='#cbc6bb',fold='rgba(120,112,98,.22)';
+ var stitch=hasWhite?'rgba(120,112,98,.35)':'rgba(255,255,255,.28)';
+ // 깃: 품띠는 빨강·검정, 검은띠는 검정, 그 밖은 흰 깃
+ var k1='#f7f6f2',k2='#f7f6f2',kEdge=line;
+ if(b.key==='품띠'){k1=C.red;k2=C.black;kEdge='rgba(0,0,0,.25)'}else if(b.key==='검은띠'){k1=C.black;k2=C.black;kEdge='rgba(0,0,0,.25)'}
+ function g(n,a,c,dir){return '<linearGradient id="'+id+n+'" x1="0" y1="0" x2="'+(dir?1:0)+'" y2="'+(dir?0:1)+'"><stop offset=".5" stop-color="'+a+'"/><stop offset=".5" stop-color="'+c+'"/></linearGradient>'}
+ return '<svg class="tkd-belt-figure" viewBox="0 0 120 120" width="'+size+'" height="'+size+'" role="img" aria-label="'+esc(b.key)+' 도복">'
+ +'<defs><linearGradient id="'+id+'j" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fbfaf7"/><stop offset="1" stop-color="#e9e6df"/></linearGradient>'
+ +g('v',c1,c2,0)+'</defs>'
+ // 저고리
+ +'<path d="M43 13 60 19 77 13 99 21Q107 25 109 33L115 69 101 73 96 47 96 106Q60 109 24 106L24 47 19 73 5 69 11 33Q13 25 21 21Z" fill="url(#'+id+'j)" stroke="'+line+'" stroke-width="1.3" stroke-linejoin="round"/>'
+ // 소매 경계·주름
+ +'<path d="M24 47 21.5 31M96 47 98.5 31M11 52Q15 50 20 53M109 52Q105 50 100 53M30 88Q34 92 30 100M90 84Q86 90 89 98" fill="none" stroke="'+fold+'" stroke-width="1.1" stroke-linecap="round"/>'
+ // 안쪽 깃(왼쪽 목에서 가운데로)
+ +'<path d="M43 13 46 13 61 39 59 41Z" fill="'+k1+'"/><path d="M46 13 49 13 63 37 61 39Z" fill="'+k2+'"/><path d="M43 13 49 13 63 37 59 41Z" fill="none" stroke="'+kEdge+'" stroke-width=".9" stroke-linejoin="round"/>'
+ // 겉깃(오른쪽 목에서 띠까지 사선으로 여밈)
+ +'<path d="M71 13 74 13 46.5 63 43 63Z" fill="'+k1+'"/><path d="M74 13 77 13 50 63 46.5 63Z" fill="'+k2+'"/><path d="M71 13 77 13 50 63 43 63Z" fill="none" stroke="'+kEdge+'" stroke-width=".9" stroke-linejoin="round"/>'
+ // 띠 아래 앞여밈 선
+ +'<path d="M45 72 41 106" fill="none" stroke="'+line+'" stroke-width="1.1"/>'
+ // 띠(위·아래 두 색) + 박음질
+ +'<path d="M23 61Q60 65.5 97 61L97 71.5Q60 76 23 71.5Z" fill="url(#'+id+'v)"/>'
+ +'<path d="M23 61Q60 65.5 97 61L97 66.25Q60 70.75 23 66.25Z" fill="'+c1+'"/><path d="M23 66.25Q60 70.75 97 66.25L97 71.5Q60 76 23 71.5Z" fill="'+c2+'"/>'
+ +'<path d="M23 61Q60 65.5 97 61L97 71.5Q60 76 23 71.5Z" fill="none" stroke="'+edge+'" stroke-width=".9"/>'
+ +'<path d="M25 63.4Q60 67.9 95 63.4M25 69.2Q60 73.7 95 69.2" fill="none" stroke="'+stitch+'" stroke-width=".7" stroke-dasharray="2 1.6"/>'
+ // 꼬리(길이 방향으로 반씩 두 색)
+ +'<path d="M53.5 74 56.8 74 49.6 99.4 45.6 98.6Z" fill="'+c1+'"/><path d="M56.8 74 60 74 53.6 100.2 49.6 99.4Z" fill="'+c2+'"/>'
+ +'<path d="M53.5 74 60 74 53.6 100.2 45.6 98.6Z" fill="none" stroke="'+edge+'" stroke-width=".9" stroke-linejoin="round"/>'
+ +'<path d="M66.5 74 63.2 74 70.4 99.4 74.4 98.6Z" fill="'+c1+'"/><path d="M63.2 74 60 74 66.4 100.2 70.4 99.4Z" fill="'+c2+'"/>'
+ +'<path d="M66.5 74 60 74 66.4 100.2 74.4 98.6Z" fill="none" stroke="'+edge+'" stroke-width=".9" stroke-linejoin="round"/>'
+ // 매듭
+ +'<path d="M52.5 61.5 67.5 61.5 69.5 76.5 50.5 76.5Z" fill="url(#'+id+'v)" stroke="'+edge+'" stroke-width=".9" stroke-linejoin="round"/>'
+ +'<path d="M53 69 67 69" stroke="'+edge+'" stroke-width=".8"/><path d="M55 64.5 65 73" stroke="'+stitch+'" stroke-width=".8"/>'
  +'</svg>';
 };
 
