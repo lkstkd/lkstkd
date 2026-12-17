@@ -1108,3 +1108,27 @@ html body:not(#_) .pill{border-radius:6px!important}
 /* 위쪽 머리글: 로그인 화면과 같은 '경희 이기성 태권도' 표기 */
 html body:not(#_) .top h1{font-size:22px!important;font-weight:700!important}
 @media(max-width:690px){html body:not(#_) .top h1{font-size:20px!important}}
+
+/* v9.1 출결 상단 정리 · 결석 필터 */
+html body:not(#_) .v9-attpage .v9-atttop{align-items:flex-end;margin:0 0 4px}
+html body:not(#_) .v9-attpage .v9-month{width:160px;flex:none}
+html body:not(#_) .v9-attpage>.pill{margin:6px 0 0;display:inline-flex}
+html body:not(#_) .v9-chip.on{background:var(--v9-ink);border-color:var(--v9-ink);color:#fff}
+html body:not(#_) .v9-chip.on.warn{background:#b3261e;border-color:#b3261e;color:#fff}
+html body:not(#_) .v9-search{width:100%;height:46px;margin:14px 0 14px}
+html body:not(#_) .v9-sheetbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px 10px;font-size:13px;color:var(--v9-mute);font-variant-numeric:tabular-nums}
+html body:not(#_) .v9-savebar .v9-foot{text-align:center;margin:8px 0 0}
+html body:not(#_) .v9-mute{color:var(--v9-mute);font-size:13px;white-space:nowrap}
+@media (max-width:640px){html body:not(#_) .v9-attpage .v9-atttop{flex-direction:column;align-items:stretch!important;gap:10px}html body:not(#_) .v9-attpage .v9-month{width:100%}}
+/* v9.1 공통: 줄(toolbar) 안 입력칸과 버튼 밑선 맞춤 */
+html body:not(#_) #view .toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+html body:not(#_) #view .toolbar>label{flex:1 1 180px}
+html body:not(#_) #view .toolbar>.field,html body:not(#_) #view .toolbar>input{flex:1 1 200px}
+html body:not(#_) #view .toolbar>.btn,html body:not(#_) #view .toolbar>button{height:46px;flex:none}
+html body:not(#_) #view .sectionhead+.btn,html body:not(#_) #view .sectionhead+button{margin-top:4px}
+html body:not(#_) .card .v9-search{margin:4px 0 2px}
+html body:not(#_) #view .sectionhead{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:space-between;gap:12px}
+html body:not(#_) #view .sectionhead>div{min-width:0;flex:1}
+html body:not(#_) #view .sectionhead>.btn,html body:not(#_) #view .sectionhead>button{flex:none;margin:0!important;white-space:nowrap}
+html body:not(#_) .v9-sheetbar>span{min-width:0}
+html body:not(#_) .v9-sheetbar .v9-link{white-space:nowrap;flex:none}

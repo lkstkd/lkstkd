@@ -91,6 +91,7 @@ function tkdOwnerHomeV9(list){
  var marked=sched.filter(function(x){var s=attendanceStatus(t,x.id);return s==='present'||s==='absent'}).length;
  var left=Math.max(0,sched.length-marked);
  var d=dateObj(t),wd='일월화수목금토'[d.getDay()];
+ var absent=sched.filter(function(x){return attendanceStatus(t,x.id)==='absent'});
  var promo=list.filter(function(x){return x.belt==='빨간띠'}).length;
  var overdue=role==='owner'?tkdOverdueStudents().length:0;
  var sheets=tkdSheetOrder().map(function(g){
@@ -105,12 +106,13 @@ function tkdOwnerHomeV9(list){
   :[['student','관원 등록'],['attendance','출결 관리'],['notice','공지 작성'],['stats','운영 통계']];
  return '<div class="v9">'
  +'<p class="v9-meta">'+Number(t.slice(5,7))+'월 '+Number(t.slice(8,10))+'일 '+wd+'요일</p>'
- +'<h2 class="v9-headline">'+(sched.length?'오늘 '+pres+'명 출석, '+left+'명 남음':'오늘은 수업 일정이 없습니다')+'</h2>'
+ +'<h2 class="v9-headline">'+(sched.length?'오늘 '+pres+'명 출석'+(absent.length?', '+absent.length+'명 결석':'')+(left?', '+left+'명 남음':''):'오늘은 수업 일정이 없습니다')+'</h2>'
  +'<div class="v9-chips">'
  +'<button type="button" class="v9-chip" onclick="navigate(\'students\')">관원 '+list.length+'명</button>'
  +(role==='owner'?'<button type="button" class="v9-chip '+(overdue?'warn':'')+'" onclick="navigate(\'dues\')">회비 연체 '+overdue+'명</button>':'')
  +'<button type="button" class="v9-chip blue" onclick="navigate(\'promotions\')">승급 검토 '+promo+'명</button>'
  +'</div>'
+ +(absent.length?'<section class="v9-card"><div class="v9-between v9-cardhead"><h3>오늘 결석 '+absent.length+'명</h3><button type="button" class="v9-link" onclick="attendanceDate=today();attendanceSheet=\'전체\';attendanceView=\'absent\';navigate(\'attendance\')">결석 관원 보기</button></div>'+absent.slice(0,5).map(function(x){return '<button type="button" class="v9-watch" onclick="openStudent('+x.id+')"><span class="v9-grow"><b>'+esc(x.name)+'</b>'+tkdBeltChip(x.belt)+'</span><span class="v9-mute">'+esc(tkdGradeOf(x))+'</span><span class="v9-chev" aria-hidden="true">›</span></button>'}).join('')+(absent.length>5?'<p class="v9-foot" style="margin-top:8px">외 '+(absent.length-5)+'명</p>':'')+'</section>':'')
  +(sheets?'<section class="v9-card"><div class="v9-between v9-cardhead"><h3>출석부 장별 진행</h3><button type="button" class="v9-link" onclick="navigate(\'attendance\')">출결 체크</button></div>'+sheets+'</section>':'')
  +'<section class="v9-card"><h3 class="v9-cardtitle">살펴볼 관원'+(watch?' '+concerns().length+'명':'')+'</h3>'+(watch||'<p class="v9-sub" style="margin:6px 0 2px">결석이 잦은 관원이 없습니다</p>')+'<p class="v9-foot" style="margin-top:10px">주 2회 이상, 또는 5일반 월 6회와 3일반 월 4회 이상 결석</p></section>'
  +'<div class="v9-quick">'+quick.map(function(q){
