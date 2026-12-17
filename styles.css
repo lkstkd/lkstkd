@@ -903,3 +903,14 @@ html body:not(#_) .tkd-step-buttons button{border:1px solid var(--hair-2)!import
 html body:not(#_) .tkd-step-buttons button:hover{background:var(--bg-2)!important}
 html body:not(#_) .tkd-parent-timeline{border-left:1px solid var(--hair-2)!important}
 html body:not(#_) .tkd-parent-promo-highlight{background:#fafafa!important}
+
+/* ===== v8.2 출석부 장(학년) ===== */
+html body:not(#_) .tkd-sheet-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;margin:0 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html body:not(#_) .tkd-sheet-tabs::-webkit-scrollbar{display:none}
+html body:not(#_) .tkd-sheet-tab{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:68px;padding:8px 12px;border-radius:10px;border:1px solid var(--hair-2);background:var(--bg-1);color:var(--ink);font-size:14px;font-weight:500;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
+html body:not(#_) .tkd-sheet-tab small{font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+html body:not(#_) .tkd-sheet-tab.active{background:var(--ink);border-color:var(--ink);color:#fff}
+html body:not(#_) .tkd-sheet-tab.active small{color:rgba(255,255,255,.7)}
+html body:not(#_) .tkd-sheet-head{display:flex;justify-content:space-between;align-items:baseline;padding:12px 2px 2px;border-bottom:1px solid var(--hair);margin-bottom:2px}
+html body:not(#_) .tkd-sheet-head b{font-size:14px}
+html body:not(#_) .tkd-sheet-head span{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
