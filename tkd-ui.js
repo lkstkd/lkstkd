@@ -65,14 +65,16 @@ window.tkdBeltFigure=function(v,size){
  var line='#d6d2ca',edge=(c1===C.white||c2===C.white)?'#cfc9bd':'rgba(0,0,0,.18)';
  return '<svg class="tkd-belt-figure" viewBox="0 0 64 64" width="'+size+'" height="'+size+'" role="img" aria-label="'+esc(b.key)+' 도복">'
  +'<defs><linearGradient id="'+id+'v" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="'+c1+'"/><stop offset=".5" stop-color="'+c2+'"/></linearGradient>'
- +'<linearGradient id="'+id+'h" x1="0" y1="0" x2="1" y2="0"><stop offset=".5" stop-color="'+c1+'"/><stop offset=".5" stop-color="'+c2+'"/></linearGradient>'
  +'<linearGradient id="'+id+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#efede8"/></linearGradient></defs>'
  +'<path d="M22 7 32 13 42 7 54 12 61 37 52 40 48 25 48 58 16 58 16 25 12 40 3 37 10 12Z" fill="url(#'+id+'s)" stroke="'+line+'" stroke-width="1.2" stroke-linejoin="round"/>'
  +'<path d="M22 7 32 30 42 7" fill="none" stroke="'+line+'" stroke-width="1.2" stroke-linejoin="round"/>'
  +'<path d="M42 7 26 36" fill="none" stroke="'+line+'" stroke-width="1.2"/>'
  +'<rect x="16" y="34.5" width="32" height="8" fill="url(#'+id+'v)" stroke="'+edge+'" stroke-width=".8"/>'
- +'<path d="M29.5 41.5 25 55.5 29 56.5 32.5 42Z" fill="url(#'+id+'h)" stroke="'+edge+'" stroke-width=".8" stroke-linejoin="round"/>'
- +'<path d="M34.5 41.5 39 55.5 35 56.5 31.5 42Z" fill="url(#'+id+'h)" stroke="'+edge+'" stroke-width=".8" stroke-linejoin="round"/>'
+ // 꼬리: 띠 길이 방향으로 반을 나눠 바깥쪽 c1, 안쪽 c2 (두 색 띠가 위아래로 나뉜 모습 그대로)
+ +'<path d="M29.5 41.5 31 41.75 27 56 25 55.5Z" fill="'+c1+'"/><path d="M31 41.75 32.5 42 29 56.5 27 56Z" fill="'+c2+'"/>'
+ +'<path d="M29.5 41.5 32.5 42 29 56.5 25 55.5Z" fill="none" stroke="'+edge+'" stroke-width=".8" stroke-linejoin="round"/>'
+ +'<path d="M34.5 41.5 33 41.75 37 56 39 55.5Z" fill="'+c1+'"/><path d="M33 41.75 31.5 42 35 56.5 37 56Z" fill="'+c2+'"/>'
+ +'<path d="M34.5 41.5 31.5 42 35 56.5 39 55.5Z" fill="none" stroke="'+edge+'" stroke-width=".8" stroke-linejoin="round"/>'
  +'<rect x="28.5" y="33.5" width="7" height="10" rx="1.5" fill="url(#'+id+'v)" stroke="'+edge+'" stroke-width=".8"/>'
  +'</svg>';
 };
