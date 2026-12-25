@@ -3,7 +3,7 @@
   "name": "ㅤ",
   "short_name": "이기성 태권도",
   "description": "태권도장 통합관리 웹앱",
-  "start_url": "/lkstkd/",
+  "start_url": "/lkstkd/?pwa=1",
   "scope": "/lkstkd/",
   "display": "standalone",
   "background_color": "#ffffff",
