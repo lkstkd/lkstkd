@@ -1419,3 +1419,13 @@ html body:not(#_) #installSheet #installGo{color:#fff!important}
 }
 @media (max-width:350px){html body:not(#_) .v9-drow>.v9-grow{justify-content:flex-start;text-align:left}html body:not(#_) .v9-drow .v9-dright{align-items:flex-start;text-align:left}}
 @media (max-width:350px){html body:not(#_) .v9-drow>.v9-grow{align-items:flex-start}}
+/* 삼성 인터넷 설치 앱: 휴대폰 시작 화면의 작은 마크에서 그대로 이어받아 커짐(사라졌다 나타나는 끊김 없음) */
+#tkd-launch.seed .tl-emerge{animation:tlSeed 1.35s cubic-bezier(.45,0,.2,1) both}
+#tkd-launch.seed .tl-base,#tkd-launch.seed .tl-ring,#tkd-launch.seed .tl-fist{animation:none;opacity:1}
+#tkd-launch.seed .tl-sw{animation:tlTurn 1.25s .05s cubic-bezier(.45,0,.2,1) both}
+#tkd-launch.seed .tl-bloom{animation-delay:.12s}
+@keyframes tlSeed{
+ 0%{opacity:1;filter:blur(0) brightness(1);transform:translateY(var(--dy,0px)) scale(var(--s,.23))}
+ 30%{opacity:.85;filter:blur(5px) brightness(1.5);transform:translateY(calc(var(--dy,0px)*.6)) scale(calc(var(--s,.23) + (1 - var(--s,.23))*.35))}
+ 100%{opacity:1;filter:blur(0) brightness(1);transform:none}}
+@media (prefers-reduced-motion:reduce){#tkd-launch.seed .tl-emerge{animation:none}}
