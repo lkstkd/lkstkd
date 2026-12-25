@@ -1,0 +1,25 @@
+{
+  "id": "/lkstkd/",
+  "name": "ㅤ",
+  "short_name": "이기성 태권도",
+  "description": "태권도장 통합관리 웹앱",
+  "start_url": "/lkstkd/",
+  "scope": "/lkstkd/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

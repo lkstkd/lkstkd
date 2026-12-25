@@ -21,5 +21,11 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://lkstkd.github.io/lkstkd/manifest.webmanifest"
+    }
   ]
 }

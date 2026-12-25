@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>경희 이기성 태권도</title><meta name="description" content="경희 이기성 태권도 관리 앱"><meta name="application-name" content="경희 이기성 태권도"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="이기성 태권도"><link rel="manifest" href="./manifest.webmanifest"><link rel="preload" as="image" href="./assets/logo.png"><link rel="preload" as="image" href="./assets/mark/base.png"><link rel="preload" as="image" href="./assets/mark/navy.png"><link rel="preload" as="image" href="./assets/mark/red.png"><link rel="preload" as="image" href="./assets/mark/yellow.png"><link rel="preload" as="image" href="./assets/mark/ring.png"><link rel="preload" as="image" href="./assets/mark/fist.png"><link rel="icon" href="./icon-192.png" type="image/png"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="./styles.css">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>경희 이기성 태권도</title><meta name="description" content="경희 이기성 태권도 관리 앱"><meta name="application-name" content="경희 이기성 태권도"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="이기성 태권도"><link rel="manifest" href="./manifest.webmanifest"><script>/SamsungBrowser/i.test(navigator.userAgent)&&document.querySelector('link[rel=manifest]').setAttribute('href','./manifest-samsung.webmanifest')</script><link rel="preload" as="image" href="./assets/logo.png"><link rel="preload" as="image" href="./assets/mark/base.png"><link rel="preload" as="image" href="./assets/mark/navy.png"><link rel="preload" as="image" href="./assets/mark/red.png"><link rel="preload" as="image" href="./assets/mark/yellow.png"><link rel="preload" as="image" href="./assets/mark/ring.png"><link rel="preload" as="image" href="./assets/mark/fist.png"><link rel="icon" href="./icon-192.png" type="image/png"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="./styles.css">
 
 </head><body class="tkd-auth-pending"><div id="tkd-launch" aria-hidden="true"><div class="tl-logo"><span class="tl-bloom"></span><span class="tl-emerge"><img class="tl-base" src="./assets/mark/base.png" alt=""><span class="tl-sw"><img src="./assets/mark/navy.png" alt=""><img src="./assets/mark/red.png" alt=""><img src="./assets/mark/yellow.png" alt=""></span><img class="tl-ring" src="./assets/mark/ring.png" alt=""><img class="tl-fist" src="./assets/mark/fist.png" alt=""></span></div></div><style id="tkd-auth-visibility">body.tkd-auth-pending .app,body.tkd-auth-pending #bottom{visibility:hidden}</style><div class="app"><aside class="sidebar"><div class="brand"><span class="brand-name"><span style="color:#1755bc">경희</span> 이기성 <span style="color:#d92838">태권도</span></span><small>도장 운영 관리</small></div><nav id="nav" class="nav"></nav></aside><main class="main"><header class="top"><div><div class="eyebrow">TAEKWONDO MANAGEMENT</div><h1 id="pagetitle">오늘의 도장</h1></div><div class="topright"><span class="chip" id="currentuser"></span><button type="button" id="tkd-theme-btn" class="btn secondary sm tkd-theme-btn" onclick="tkdToggleTheme()" aria-label="화면 밝기 전환"></button><button class="btn secondary sm" onclick="logoutDemo()">로그아웃</button></div></header><div id="view"></div></main></div><nav id="bottom" class="bottom"></nav><div id="tkd-mobile-menu-panel" class="tkd-mobile-menu-panel" hidden></div><div id="modalhost"></div><div id="toasthost"></div><div id="authroot"></div><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -1280,8 +1280,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   var deferred=null;
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
   // QR(?install=1)이면 항상, 그 외에는 이 휴대폰에서 처음 한 번만 안내 (기존 QR·링크 대응)
-  var KEY='installSheetSeen', seen=false;try{seen=localStorage.getItem(KEY)==='1';}catch(e){}
-  var want=/[?&]install=1(&|$)/.test(location.search)||!seen;
+  // 설치된 앱(홈 화면 아이콘)으로 열면 안내 안 함. 브라우저로 열면 설치 전이므로 매번 안내(나중에 하기는 이번 접속 동안만)
+  var KEY='installSheetLater', seen=false;try{seen=sessionStorage.getItem(KEY)==='1';}catch(e){}
+  var want=!seen;
   var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), android=/Android/i.test(ua);
   function show(){
     if(document.getElementById('installSheet'))return;
@@ -1298,7 +1299,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     }
     bg.innerHTML='<div style="'+box+'">'+head+body+'<button type="button" id="installLater" style="'+btn+';background:#e9eef5;color:#10243b">나중에 하기</button></div>';
     document.body.appendChild(bg);
-    function close(){bg.remove();try{localStorage.setItem(KEY,'1');}catch(e){}}
+    function close(){bg.remove();try{sessionStorage.setItem(KEY,'1');}catch(e){}}
     document.getElementById('installLater').onclick=close;
     bg.addEventListener('click',function(e){if(e.target===bg)close();});
     var go=document.getElementById('installGo');
@@ -1334,26 +1335,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     var o=document.getElementById('installOut');if(o)o.onclick=goOut;
     var c=document.getElementById('installCopy');if(c)c.onclick=function(){var u=outUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){c.textContent='복사됨, 사파리 주소창에 붙여넣기';}).catch(function(){prompt('이 주소를 사파리에 붙여넣으세요',u);});};
   }
-  // 삼성 인터넷으로 설치하면 휴대폰이 앱 이름 문구가 들어간 시작 화면을 먼저 보여줌 → 크롬 설치로 안내(크롬은 로고만 보여줌)
-  var samsung=android&&/SamsungBrowser/i.test(ua);
-  function showSamsung(installed){
-    if(document.getElementById('installSheet'))return;
-    var bg=document.createElement('div');bg.id='installSheet';
-    bg.style.cssText='position:fixed;inset:0;z-index:2147483100;background:rgba(6,16,28,.55);display:flex;align-items:flex-end;justify-content:center';
-    var box='background:#fff;color:#10243b;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.3);font-size:17px;line-height:1.6;text-align:left;font-family:system-ui,-apple-system,sans-serif';
-    var btn='min-height:56px;width:100%;border:0;border-radius:12px;font-size:19px;font-weight:800;cursor:pointer';
-    var head='<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><img src="./icon-192.png" alt="" style="width:56px;height:56px;border-radius:14px"><div style="font-size:20px;font-weight:800;line-height:1.35">경희 이기성 태권도<br><span style="font-size:17px;font-weight:700">'+(installed?'크롬으로 다시 설치하면<br>더 깔끔하게 열립니다':'크롬으로 설치하면<br>더 깔끔하게 열립니다')+'</span></div></div>';
-    var body='<p style="margin:0 0 16px;color:#5a6675;font-size:15px">'+(installed?'지금 앱은 삼성 인터넷으로 설치되어, 열 때 이름 문구 화면이 먼저 나옵니다. 홈 화면의 아이콘을 지우고 아래 버튼으로 크롬에서 다시 설치해 주세요.':'삼성 인터넷으로 설치하면 앱을 열 때 이름 문구 화면이 먼저 나옵니다. 크롬으로 설치하면 바로 도장 화면이 열립니다.')+'</p><button type="button" id="installOut" style="'+btn+';background:#13254b;color:#fff;margin-bottom:10px">크롬으로 열기</button>';
-    bg.innerHTML='<div style="'+box+'">'+head+body+'<button type="button" id="installLater" style="'+btn+';background:#e9eef5;color:#10243b">'+(installed?'다시 보지 않기':'삼성 인터넷으로 계속')+'</button></div>';
-    document.body.appendChild(bg);
-    document.getElementById('installOut').onclick=function(){var u=outUrl();location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end';};
-    document.getElementById('installLater').onclick=function(){bg.remove();try{localStorage.setItem('samsungTipSeen','1')}catch(e){}if(!installed)setTimeout(show,200);};
-  }
-  var samsungSeen=false;try{samsungSeen=localStorage.getItem('samsungTipSeen')==='1'}catch(e){}
-  if(samsung&&!inapp&&((!standalone&&want)||(standalone&&!samsungSeen))){
-    var sl=function(){setTimeout(function(){showSamsung(standalone)},standalone?2200:600);};
-    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sl);else sl();
-  }else
   if(inapp&&!standalone&&(ios||android)){
     // 카카오톡·안드로이드는 바로 기본 브라우저로 넘기고, 넘어가지 않으면 안내 시트를 보여줌
     if(kakao||android){try{goOut();}catch(e){}}
@@ -1361,7 +1342,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',later);else later();
   }else
   if(want&&!standalone&&(ios||android)){
-    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(show,600);});else setTimeout(show,600);
+    var go=function(){var t=function(){setTimeout(show,600)};if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(function(l){if(!l||!l.length)t();}).catch(t);}else t();};
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
   }
   window.addEventListener('appinstalled',function(){var s=document.getElementById('installSheet');if(s)s.remove();});
 }catch(e){}})();
