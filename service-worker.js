@@ -1,4 +1,4 @@
-const CACHE = 'lkstkd-pwa-v12';
+const CACHE = 'lkstkd-pwa-v13';
 const STATIC = [
   './offline.html','./icon-192.png','./icon-512.png','./manifest.webmanifest',
   './assets/logo.png','./assets/mark/base.png','./assets/mark/navy.png','./assets/mark/red.png','./assets/mark/yellow.png','./assets/mark/ring.png','./assets/mark/fist.png','./assets/login-bg-1.png','./assets/login-bg-2.png','./assets/login-bg-3.png',

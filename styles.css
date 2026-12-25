@@ -1303,3 +1303,25 @@ html body.tkd-dark:not(.tkd-auth-pending):not(#_) #view :is(p,small,.muted,.hint
 html body.tkd-dark:not(.tkd-auth-pending):not(#_) #view :is(h1,h2,h3,.v10-big){text-wrap:balance}
 html body.tkd-dark:not(.tkd-auth-pending):not(#_) #view table :is(td,th):first-child{text-align:left}
 html body.tkd-dark:not(.tkd-auth-pending):not(#_) select[aria-label="자녀 선택"]{min-width:132px;width:auto;max-width:100%}
+
+/* ===== 화면 밝기 전환 버튼 ===== */
+html body:not(#_) .tkd-theme-btn{width:36px;min-width:36px;height:36px;padding:0!important;display:inline-grid;place-items:center;border-radius:10px}
+html body:not(#_) .tkd-theme-btn svg{display:block}
+body.tkd-theme-swap,body.tkd-theme-swap *{transition:background-color .28s ease,border-color .28s ease,color .28s ease!important}
+/* 밝은 화면: v10 홈 요소 */
+html body:not(.tkd-dark):not(#_) .v10-hero{background:#fff;border-color:#e3e5ea}
+html body:not(.tkd-dark):not(#_) .v10-hero-art{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+html body:not(.tkd-dark):not(#_) .v10-label,html body:not(.tkd-dark):not(#_) .v10-sub,html body:not(.tkd-dark):not(#_) .v10-big span{color:#4a5260}
+html body:not(.tkd-dark):not(#_) .v10-big{color:#151a22}
+html body:not(.tkd-dark):not(#_) .v10-mini{background:#fff;border-color:#e3e5ea}
+html body:not(.tkd-dark):not(#_) .v10-mini span,html body:not(.tkd-dark):not(#_) .v10-mute,html body:not(.tkd-dark):not(#_) .v10-note{color:#666d79}
+html body:not(.tkd-dark):not(#_) .v10-mini b{color:#151a22}
+html body:not(.tkd-dark):not(#_) .v10-mini b.warn{color:#d92838!important}
+html body:not(.tkd-dark):not(#_) .v10-mini b.acc{color:#1755bc!important}
+html body:not(.tkd-dark):not(#_) .v10-arow{border-top-color:#eceef2}
+html body:not(.tkd-dark):not(#_) .v10-streak{background:#fdecee;color:#c21f2f}
+html body:not(.tkd-dark):not(#_) .v10-sheetchips span{background:#f1f2f5;color:#4a5260}
+html body:not(.tkd-dark):not(#_) .v10-sheetchips b{color:#151a22}
+html body:not(.tkd-dark):not(#_) .v10-more{background:#f1f2f5;color:#151a22}
+@media (max-width:420px){html body.tkd-parent-mode:not(#_) #currentuser{display:none}}
+@media (max-width:370px){html body:not(#_) .topright{gap:6px}html body:not(#_) #currentuser{font-size:12px;padding-inline:6px}}

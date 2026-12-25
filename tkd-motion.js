@@ -6,7 +6,7 @@ var launch=document.getElementById('tkd-launch');
 var t0=performance.now(),MIN=reduce?0:1650,done=false,wasInApp=false;
 var themeMeta=document.querySelector('meta[name=theme-color]');
 
-function setTheme(dark){if(themeMeta)themeMeta.setAttribute('content',dark?'#101113':'#ffffff');}
+window.tkdSetThemeMeta=function(d){setTheme(d)};function setTheme(dark){if(themeMeta)themeMeta.setAttribute('content',dark?'#101113':'#ffffff');}
 function logoRect(img){
  // .login-logo 는 정사각형 상자에 object-fit:contain 으로 그려짐 → 실제 마크 영역 계산
  var r=img.getBoundingClientRect(),ar=392/448;
@@ -77,7 +77,7 @@ if(typeof baseRender==='function'){
   if(prev&&(typeof currentAccount!=='undefined'&&currentAccount))scrollMem[prev]=window.scrollY;
   var r=baseRender.apply(this,arguments);
   if((typeof currentAccount!=='undefined'&&currentAccount)){
-   wasInApp=true;setTheme(true);
+   wasInApp=true;setTheme(document.body.classList.contains('tkd-dark'));
    var cur=page;
    if(prev!==cur){
     var v=document.getElementById('view');
