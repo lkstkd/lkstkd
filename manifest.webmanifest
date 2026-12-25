@@ -7,7 +7,7 @@
   "scope": "/lkstkd/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#13254b",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "./icon-192.png",
