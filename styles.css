@@ -1429,3 +1429,27 @@ html body:not(#_) #installSheet #installGo{color:#fff!important}
  30%{opacity:.85;filter:blur(5px) brightness(1.5);transform:translateY(calc(var(--dy,0px)*.6)) scale(calc(var(--s,.23) + (1 - var(--s,.23))*.35))}
  100%{opacity:1;filter:blur(0) brightness(1);transform:none}}
 @media (prefers-reduced-motion:reduce){#tkd-launch.seed .tl-emerge{animation:none}}
+
+/* ===== v12 관원 목록: 목록 안에서 따로 스크롤 ===== */
+html body:not(#_) .v9-mlist{max-height:min(64vh,640px);max-height:min(64dvh,640px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+html body:not(#_) .v9-mlist>.v9-mall{position:sticky;top:0;z-index:2}
+html body:not(#_) .v9-mlist::-webkit-scrollbar{width:4px}
+html body:not(#_) .v9-mlist::-webkit-scrollbar-thumb{background:rgba(128,128,128,.4);border-radius:2px}
+html body:not(#_) .v9-mrow .v9-mmain{padding-left:4px}
+
+/* ===== v12 출결 장 선택: 한 줄 묶음 탭 ===== */
+html body:not(#_) .v9-sheetbook{margin-top:4px}
+html body:not(#_) .v9-sheetbook .tkd-sheet-tabs,html body:not(#_) .tkd-sheet-tabs{display:flex;gap:4px;padding:4px!important;margin:0 0 12px!important;border-radius:14px;background:var(--p-surf2);border:1px solid var(--p-line);overflow-x:auto;scrollbar-width:none}
+html body:not(#_) .v9-sheetbook .tkd-sheet-tab,html body:not(#_) .tkd-sheet-tab{flex:1 0 auto;flex-direction:row!important;align-items:center!important;justify-content:center;gap:6px!important;min-width:0!important;min-height:40px!important;margin:0!important;padding:0 14px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:var(--p-ink2)!important;font-size:14.5px;font-weight:500;white-space:nowrap;box-shadow:none!important;transition:background-color .15s ease,color .15s ease}
+html body:not(#_) .v9-sheetbook .tkd-sheet-tab small,html body:not(#_) .tkd-sheet-tab small{font-size:12.5px!important;color:var(--p-mute)!important;font-variant-numeric:tabular-nums}
+html body:not(#_) .v9-sheetbook .tkd-sheet-tab.active,html body:not(#_) .tkd-sheet-tab.active{background:var(--p-surf)!important;color:var(--p-ink)!important;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.18),inset 0 0 0 1px var(--p-line)!important}
+html body:not(#_) .v9-sheetbook .tkd-sheet-tab.active small,html body:not(#_) .tkd-sheet-tab.active small{color:var(--p-acc)!important}
+html body.tkd-dark:not(#_) .v9-sheetbook .tkd-sheet-tab.active,html body.tkd-dark:not(#_) .tkd-sheet-tab.active{background:#2a2d33!important}
+html body:not(#_) .v9-sheetbar{margin-top:0!important}
+
+/* ===== v12 일괄 변경: 숫자 입력칸 ===== */
+html body:not(#_) #tkd-bulk-form .tkd-step-wrap input[type=number]{-moz-appearance:textfield;appearance:textfield;font-variant-numeric:tabular-nums}
+html body:not(#_) #tkd-bulk-form .tkd-step-wrap input::-webkit-outer-spin-button,html body:not(#_) #tkd-bulk-form .tkd-step-wrap input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+html body:not(#_) .v9-attpage>.v9-search{margin-bottom:0!important}
+html body:not(#_) .v9-attpage>.v9-sheetbook{margin-top:0!important}
+html body:not(#_) #tkd-bulk-preview{border:1px solid var(--p-line)!important;border-radius:14px}
