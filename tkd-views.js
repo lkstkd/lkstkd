@@ -68,13 +68,13 @@ function tkdParentGrowthV9(x,history){
   var title=h.detail?((h.after||'승급')+', '+h.detail+(h.detail.indexOf('급수 변경')>=0&&h.beforeGrade!==undefined?' ('+(h.beforeGrade||'미입력')+'급에서 '+(h.afterGrade||'미입력')+'급)':'')):((h.after||'승급')+(bi?' '+bi.grade:'')+' 승급');
   var c=bi?bi.c:['#e6e4df','#e6e4df'];
   return '<li class="v9-tl'+(cur?' cur':'')+'"><span class="v9-tl-mark" aria-hidden="true" style="--b1:'+c[0]+';--b2:'+c[1]+'"></span>'
-   +'<div class="v9-tl-body">'+(cur?'<div class="v9-stage s">'+tkdBeltFigure(name,64)+'</div>':'')+'<div><p class="v9-tl-title">'+esc(title)+'</p><p class="v9-sub">'+esc(h.date?tkdKoDateY(h.date):'날짜 미입력')+(h.before&&h.after?', '+esc(h.before)+'에서 '+esc(h.after):'')+'</p></div></div></li>';
+   +'<div class="v9-tl-body">'+'<div><p class="v9-tl-title">'+esc(title)+'</p><p class="v9-sub">'+esc(h.date?tkdKoDateY(h.date):'날짜 미입력')+(h.before&&h.after?', '+esc(h.before)+'에서 '+esc(h.after):'')+'</p></div></div></li>';
  }).join('');
  var joined='<li class="v9-tl"><span class="v9-tl-mark" aria-hidden="true" style="--b1:#fff;--b2:#fff"></span><div class="v9-tl-body"><div><p class="v9-tl-title">입관</p><p class="v9-sub">'+esc(x.joined?tkdKoDateY(x.joined):'입관일 미입력')+'</p></div></div></li>';
  return '<div class="v9">'
  +'<h2 class="v9-title">성장 기록</h2>'
  +'<p class="v9-lead">'+esc([since,i>=0?(TKD_ORD[i]||(i+1))+' 번째 띠를 맸어요':''].filter(Boolean).join(', '))+'</p>'
- +'<section class="v9-card"><div class="v9-stagerow"><div class="v9-stage">'+tkdBeltFigure(x.belt,88)+'</div><div><p class="v9-beltname">'+esc(x.belt||'띠 미입력')+(b?' '+esc(b.grade):'')+(rank?', '+esc(rank):'')+'</p>'+(b&&b.poomsae?'<p class="v9-sub">품새 '+esc(b.poomsae)+'</p>':'')+'</div></div>'
+ +'<section class="v9-card v11-gcard"><div class="v11-gart" aria-hidden="true">'+tkdBeltArt(x.belt)+'</div><div class="v9-stagerow"><div><p class="v9-beltname">'+tkdBeltSwatch(x.belt)+esc(b?b.name:(x.belt||'띠 미입력'))+(b?' '+esc(b.grade):'')+(rank?', '+esc(rank):'')+'</p>'+(b&&b.poomsae?'<p class="v9-sub">품새 '+esc(b.poomsae)+'</p>':'')+'</div></div>'
  +(i>=0?'<div class="v9-between" style="margin-top:14px"><span>'+(next?'다음 목표 '+esc(next.name):'최고 단계')+'</span><span>'+esc(tkdKoDate(nd))+'</span></div>'+tkdLadder(x.belt):'')
  +'<dl class="v9-facts"><div><dt>최근 승급일</dt><dd>'+esc(tkdKoDate(x.lastPromotionDate||x.promotionDate)||'미입력')+'</dd></div><div><dt>다음 승급 예정</dt><dd>'+esc(tkdKoDate(nd))+'</dd></div><div><dt>다음 승품(단) 예정</dt><dd>'+esc(tkdKoDate(nextRankDate(x)))+'</dd></div><div><dt>입관일</dt><dd>'+esc(tkdKoDate(x.joined)||'미입력')+'</dd></div></dl>'
  +'</section>'
@@ -189,5 +189,74 @@ function tkdOwnerHomeV10(list){
  +'<div class="v9-quick">'+quick.map(function(q){
    var on=q[0]==='notice'?'openNotice()':q[0]==='student'?'openStudent()':'navigate(\''+q[0]+'\')';
    return '<button type="button" class="v9-quickbtn" onclick="'+on+'">'+q[1]+'</button>'}).join('')+'</div>'
+ +'</div>';
+}
+
+/* ===== v11 학부모 화면 — 아이의 띠를 홈 현황판 띠와 같은 그림으로 ===== */
+var tkdBeltArtSeq=0;
+function tkdLum(h){h=String(h).replace('#','');var r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return (0.299*r+0.587*g+0.114*b)/255}
+/* 띠 색이 두 가지면 띠를 길이 방향으로 반씩 나눕니다(위 c1, 아래 c2) — 수련도표·띠 칩과 같은 규칙 */
+function tkdBeltArt(v,opt){
+ opt=opt||{};var b=tkdBeltInfo(v),c1=b?b.c[0]:'#e6e4df',c2=b?b.c[1]:c1,id='tba'+(++tkdBeltArtSeq),anim=opt.anim!==false;
+ var st1=tkdLum(c1)>.62?'rgba(40,34,26,.42)':'rgba(255,246,220,.5)',st2=tkdLum(c2)>.62?'rgba(40,34,26,.42)':'rgba(255,246,220,.5)';
+ var L='style="stroke:var(--tkd-belt-line)"';
+ function d(len,dl){return anim?' style="stroke:var(--tkd-belt-line);stroke-dasharray:'+len+';--len:'+len+';animation:drawOnce 1.4s '+(dl||0)+'s cubic-bezier(.4,0,.2,1) both"':' '+L}
+ var band='M18 66 Q150 92 282 66 L282 96 Q150 122 18 96 Z',knot='M126 64 Q150 58 174 64 L176 108 Q150 114 124 108 Z';
+ var tl='M138 104 C134 124 124 146 108 176 L130 183 C143 154 151 128 155 106 Z',tr='M162 104 C168 124 180 146 200 172 L180 182 C164 154 154 128 148 106 Z';
+ var sw=function(n,s){return anim?' style="transform-origin:'+n+';animation:'+s+'"':''};
+ return '<svg class="v11-belt" viewBox="0 0 300 200" width="100%" height="100%" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="'+esc((b?b.key:'띠 미입력'))+'">'
+ +'<defs><linearGradient id="'+id+'h" x1="0" x2="1"><stop offset=".5" stop-color="'+c1+'"/><stop offset=".5" stop-color="'+c2+'"/></linearGradient>'
+ +'<linearGradient id="'+id+'s" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>'
+ +'<clipPath id="'+id+'k"><path d="'+knot+'"/></clipPath></defs>'
+ +'<g transform="translate(0 -14)">'
+ // 띠 몸통: 위아래 반을 곡선 그대로 나눠 칠함
+ +'<path d="M18 66 Q150 92 282 66 L282 81 Q150 107 18 81 Z" fill="'+c1+'"/>'
+ +'<path d="M18 81 Q150 107 282 81 L282 96 Q150 122 18 96 Z" fill="'+c2+'"/>'
+ +'<path d="'+band+'" fill="url(#'+id+'s)"/>'
+ +'<path d="M24 71 Q150 97 276 71" stroke="'+st1+'" stroke-dasharray="3 4"/>'
+ +'<path d="M24 91 Q150 117 276 91" stroke="'+st2+'" stroke-dasharray="3 4"/>'
+ +'<path d="'+band+'" stroke-width="1.4"'+d(560,0)+'/>'
+ +'<g transform="translate(0 12)">'
+ +'<g'+sw('146px 104px','swayL 4.2s infinite ease-in-out')+'><path d="'+tl+'" fill="url(#'+id+'h)"/><path d="'+tl+'" fill="url(#'+id+'s)" opacity=".6"/><path d="M144 112 C140 132 131 152 120 176" stroke="'+st1+'" stroke-dasharray="3 4"/><path d="'+tl+'" stroke-width="1.4"'+d(300,.5)+'/></g>'
+ +'<g'+sw('154px 104px','swayR 4.2s .25s infinite ease-in-out')+'><path d="'+tr+'" fill="url(#'+id+'h)"/><path d="'+tr+'" fill="url(#'+id+'s)" opacity=".6"/><path d="M157 112 C163 132 173 152 189 174" stroke="'+st2+'" stroke-dasharray="3 4"/><path d="'+tr+'" stroke-width="1.4"'+d(300,.7)+'/></g>'
+ // 매듭: 위 반 c1, 아래 반 c2
+ +'<g clip-path="url(#'+id+'k)"><rect x="110" y="50" width="80" height="37" fill="'+c1+'"/><rect x="110" y="86" width="80" height="40" fill="'+c2+'"/><path d="'+knot+'" fill="url(#'+id+'s)"/></g>'
+ +'<path d="M128 70 L172 102" stroke-width="1.4" '+L+' opacity=".75"/><path d="M128 102 L146 89" stroke-width="1.4" '+L+' opacity=".75"/>'
+ +'<path d="'+knot+'" stroke-width="1.8"'+d(200,.35)+'/>'
+ +'</g></g></svg>';
+}
+function tkdBeltSwatch(v){var b=tkdBeltInfo(v),c=b?b.c:['#e6e4df','#e6e4df'];return '<i class="v11-sw" style="--b1:'+c[0]+';--b2:'+c[1]+'" aria-hidden="true"></i>'}
+
+function tkdParentHomeV11(x,chooser){
+ var b=tkdBeltInfo(x.belt),i=tkdBeltIndex(x.belt),next=i>=0&&i<13?TKD_BELTS[i+1]:null;
+ var nd=nextGradeDate(x),dd=tkdDaysUntil(nd),pres=tkdParentMonthPresent(x),tot=Math.max(tkdMonthClassDays(x),pres);
+ var g=tkdGradeOf(x),mon=Number(MONTH().slice(5,7)),paid=tkdParentPaid(x);
+ var news=(db.growthHistory||[]).filter(function(h){return Number(h.sid)===Number(x.id)}).sort(function(a,c){return String(c.date||'').localeCompare(String(a.date||''))})[0];
+ var note=(news&&news.note)||x.note||'',n=(db.notices||[])[0];
+ var meta=[g!=='미지정'?g:'',x.className||''].filter(Boolean).join(' · ');
+ var pct=tot?Math.round(pres/tot*100):0;
+ return '<div class="v9 v11-parent">'
+ +(chooser?'<div class="v9-chooser">'+chooser+'</div>':'')
+ +'<section class="v11-hero"><div class="v11-hero-art" aria-hidden="true">'+tkdBeltArt(x.belt)+'</div>'
+ +'<div class="v11-hero-txt">'+(meta?'<p class="v11-meta">'+esc(meta)+'</p>':'')
+ +'<h2 class="v11-name">'+esc(x.name)+'</h2>'
+ +'<p class="v11-belt-name">'+tkdBeltSwatch(x.belt)+'<b>'+esc(b?b.name:(x.belt||'띠 미입력'))+'</b>'+(b?'<span>'+esc(b.grade)+'</span>':'')+'</p>'
+ +(b&&b.poomsae?'<p class="v11-poom">품새 '+esc(b.poomsae)+'</p>':'')
+ +'</div>'
+ +(i>=0?'<div class="v11-ladder"><div class="v11-ladder-head"><span>흰띠에서 검정띠까지</span><b>'+(i+1)+'<small> / 14</small></b></div>'+tkdLadder(x.belt)+'</div>':'')
+ +'</section>'
+ +'<div class="v11-duo">'
+ +'<button type="button" class="v11-tile" onclick="navigate(\'growth\')"><span class="v11-tile-l">다음 승급심사</span>'
+ +(dd!==null&&dd>=0?'<b class="v11-tile-n">D-'+dd+'</b><span class="v11-tile-s">'+esc(tkdKoDate(nd))+(next?' · '+esc(next.name):'')+'</span>'
+   :dd!==null?'<b class="v11-tile-n sm">'+esc(tkdKoDate(nd))+'</b><span class="v11-tile-s">예정일이 지났어요, 도장에 확인해 주세요</span>'
+   :'<b class="v11-tile-n sm">'+esc(nd||'미정')+'</b>')
+ +'</button>'
+ +'<button type="button" class="v11-tile" onclick="navigate(\'parentAttendance\')"><span class="v11-tile-l">'+mon+'월 출석</span><b class="v11-tile-n">'+pres+'<small> / '+tot+'회</small></b><span class="v11-bar"><span style="width:'+pct+'%"></span></span></button>'
+ +'</div>'
+ +(note?'<section class="v11-note"><p class="v11-note-l">사범님 한마디'+(news&&news.date?'<span>'+esc(tkdKoDate(news.date))+'</span>':'')+'</p><p class="v11-note-b">'+esc(note)+'</p></section>':'')
+ +'<section class="v11-list">'
+ +'<button type="button" class="v11-row" onclick="navigate(\'parentDues\')"><span class="v11-row-l">'+mon+'월 회비</span><b class="'+(paid?'ok':'warn')+'">'+(paid?'납부 완료':'미납')+'</b><span class="v9-chev" aria-hidden="true">›</span></button>'
+ +(n?'<button type="button" class="v11-row" onclick="navigate(\'notices\')"><span class="v11-row-l">'+esc(n.title)+'</span><small>공지</small><span class="v9-chev" aria-hidden="true">›</span></button>':'')
+ +'</section>'
  +'</div>';
 }

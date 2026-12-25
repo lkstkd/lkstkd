@@ -860,7 +860,7 @@ function parentView(){
  if(!x)return '<div class="card empty">연결된 자녀가 없습니다. 관장에게 초대 코드를 요청하세요.</div>';
  let chooser=linkedChildren().length>1?'<div class="tkd-parent-child-select"><select class="field" aria-label="자녀 선택" onchange="chooseChild(this.value)">'+linkedChildren().map(id=>{let c=student(id);return c?'<option value="'+id+'" '+(id===selectedChildId?'selected':'')+'>'+esc(c.name)+'</option>':''}).join('')+'</select></div>':'';
 
- if(page==='home')return tkdParentHomeV9(x,chooser);
+ if(page==='home')return tkdParentHomeV11(x,chooser);
  if(page==='parentAttendance')return `<div class="v9"><p class="v9-meta">${esc(x.name)} 관원</p><h2 class="v9-headline">출석 내역</h2><section class="v9-card v9-cal">${tkdParentCalendar(x)}</section><button type="button" class="v9-rowbtn" onclick="navigate('home')"><span class="v9-grow">홈으로 돌아가기</span><span class="v9-chev" aria-hidden="true">›</span></button></div>`;
  if(page==='parentDues'){const v=db.dues?.[MONTH()]?.[x.id],paid=v===true||(v!==false&&!!paidFor(x)),mm=Number(MONTH().slice(5,7)),due=dueDateFor(x,MONTH());return `<div class="v9"><p class="v9-meta">${esc(x.name)} 관원 회비</p><h2 class="v9-headline">${mm}월 회비 ${paid?'납부 완료':'미납'}</h2><section class="v9-card"><dl class="v9-facts" style="margin:0;padding:0;border:0"><div><dt>이번 달</dt><dd class="${paid?'v9-ok':'v9-warn'}">${paid?'납부 완료':'미납'}</dd></div><div><dt>납부예정일</dt><dd>${esc(due?tkdKoDate(due):'정해지지 않음')}</dd></div></dl></section><p class="v9-foot">회비 관련 문의는 도장에 확인해 주세요.</p><button type="button" class="v9-rowbtn" onclick="navigate('home')"><span class="v9-grow">홈으로 돌아가기</span><span class="v9-chev" aria-hidden="true">›</span></button></div>`}
  if(page==='growth')return tkdParentPromotion(x);
