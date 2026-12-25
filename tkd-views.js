@@ -197,7 +197,7 @@ var tkdBeltArtSeq=0;
 function tkdLum(h){h=String(h).replace('#','');var r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return (0.299*r+0.587*g+0.114*b)/255}
 /* 띠 색이 두 가지면 띠를 길이 방향으로 반씩 나눕니다(위 c1, 아래 c2) — 수련도표·띠 칩과 같은 규칙 */
 function tkdBeltArt(v,opt){
- opt=opt||{};var b=tkdBeltInfo(v),c1=b?b.c[0]:'#e6e4df',c2=b?b.c[1]:c1,id='tba'+(++tkdBeltArtSeq),anim=opt.anim!==false;
+ opt=opt||{};var b=tkdBeltInfo(v),c1=b?b.c[0]:'#e6e4df',c2=b?b.c[1]:c1,one=c1===c2,id='tba'+(++tkdBeltArtSeq),anim=opt.anim!==false;
  var st1=tkdLum(c1)>.62?'rgba(40,34,26,.42)':'rgba(255,246,220,.5)',st2=tkdLum(c2)>.62?'rgba(40,34,26,.42)':'rgba(255,246,220,.5)';
  var L='style="stroke:var(--tkd-belt-line)"';
  function d(len,dl){return anim?' style="stroke:var(--tkd-belt-line);stroke-dasharray:'+len+';--len:'+len+';animation:drawOnce 1.4s '+(dl||0)+'s cubic-bezier(.4,0,.2,1) both"':' '+L}
@@ -205,22 +205,21 @@ function tkdBeltArt(v,opt){
  var tl='M138 104 C134 124 124 146 108 176 L130 183 C143 154 151 128 155 106 Z',tr='M162 104 C168 124 180 146 200 172 L180 182 C164 154 154 128 148 106 Z';
  var sw=function(n,s){return anim?' style="transform-origin:'+n+';animation:'+s+'"':''};
  return '<svg class="v11-belt" viewBox="0 0 300 200" width="100%" height="100%" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="'+esc((b?b.key:'띠 미입력'))+'">'
- +'<defs><linearGradient id="'+id+'h" x1="0" x2="1"><stop offset=".5" stop-color="'+c1+'"/><stop offset=".5" stop-color="'+c2+'"/></linearGradient>'
+ +'<defs>'
  +'<linearGradient id="'+id+'s" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>'
  +'<clipPath id="'+id+'k"><path d="'+knot+'"/></clipPath></defs>'
  +'<g transform="translate(0 -14)">'
  // 띠 몸통: 위아래 반을 곡선 그대로 나눠 칠함
- +'<path d="M18 66 Q150 92 282 66 L282 81 Q150 107 18 81 Z" fill="'+c1+'"/>'
- +'<path d="M18 81 Q150 107 282 81 L282 96 Q150 122 18 96 Z" fill="'+c2+'"/>'
+ +(one?'<path d="'+band+'" fill="'+c1+'"/>':'<path d="M18 66 Q150 92 282 66 L282 81 Q150 107 18 81 Z" fill="'+c1+'"/><path d="M18 81 Q150 107 282 81 L282 96 Q150 122 18 96 Z" fill="'+c2+'"/>')
  +'<path d="'+band+'" fill="url(#'+id+'s)"/>'
  +'<path d="M24 71 Q150 97 276 71" stroke="'+st1+'" stroke-dasharray="3 4"/>'
  +'<path d="M24 91 Q150 117 276 91" stroke="'+st2+'" stroke-dasharray="3 4"/>'
  +'<path d="'+band+'" stroke-width="1.4"'+d(560,0)+'/>'
  +'<g transform="translate(0 12)">'
- +'<g'+sw('146px 104px','swayL 4.2s infinite ease-in-out')+'><path d="'+tl+'" fill="url(#'+id+'h)"/><path d="'+tl+'" fill="url(#'+id+'s)" opacity=".6"/><path d="M144 112 C140 132 131 152 120 176" stroke="'+st1+'" stroke-dasharray="3 4"/><path d="'+tl+'" stroke-width="1.4"'+d(300,.5)+'/></g>'
- +'<g'+sw('154px 104px','swayR 4.2s .25s infinite ease-in-out')+'><path d="'+tr+'" fill="url(#'+id+'h)"/><path d="'+tr+'" fill="url(#'+id+'s)" opacity=".6"/><path d="M157 112 C163 132 173 152 189 174" stroke="'+st2+'" stroke-dasharray="3 4"/><path d="'+tr+'" stroke-width="1.4"'+d(300,.7)+'/></g>'
+ +'<g'+sw('146px 104px','swayL 4.2s infinite ease-in-out')+'>'+(one?'<path d="'+tl+'" fill="'+c1+'"/>':'<path d="M138 104 C134 124 124 146 108 176 L119 179.5 C133.5 150 142.5 126 146.5 105 Z" fill="'+c1+'"/><path d="M146.5 105 C142.5 126 133.5 150 119 179.5 L130 183 C143 154 151 128 155 106 Z" fill="'+c2+'"/>')+'<path d="'+tl+'" fill="url(#'+id+'s)" opacity=".6"/><path d="M142.3 110 C138.3 125 128.8 148 114.5 175" stroke="'+st1+'" stroke-dasharray="3 4"/><path d="M150.8 110 C146.8 127 138.3 152 125.5 178" stroke="'+st2+'" stroke-dasharray="3 4"/><path d="'+tl+'" stroke-width="1.4"'+d(300,.5)+'/></g>'
+ +'<g'+sw('154px 104px','swayR 4.2s .25s infinite ease-in-out')+'>'+(one?'<path d="'+tr+'" fill="'+c1+'"/>':'<path d="M162 104 C168 124 180 146 200 172 L190 177 C172 150 161 126 155 105 Z" fill="'+c1+'"/><path d="M155 105 C161 126 172 150 190 177 L180 182 C164 154 154 128 148 106 Z" fill="'+c2+'"/>')+'<path d="'+tr+'" fill="url(#'+id+'s)" opacity=".6"/><path d="M158.5 110 C164.5 125 176 148 194 172" stroke="'+st1+'" stroke-dasharray="3 4"/><path d="M151.5 110 C157.5 127 168 152 184 177" stroke="'+st2+'" stroke-dasharray="3 4"/><path d="'+tr+'" stroke-width="1.4"'+d(300,.7)+'/></g>'
  // 매듭: 위 반 c1, 아래 반 c2
- +'<g clip-path="url(#'+id+'k)"><rect x="110" y="50" width="80" height="37" fill="'+c1+'"/><rect x="110" y="86" width="80" height="40" fill="'+c2+'"/><path d="'+knot+'" fill="url(#'+id+'s)"/></g>'
+ +'<g clip-path="url(#'+id+'k)"><rect x="110" y="50" width="80" height="'+(one?76:37)+'" fill="'+c1+'"/>'+(one?'':'<rect x="110" y="86" width="80" height="40" fill="'+c2+'"/>')+'<path d="'+knot+'" fill="url(#'+id+'s)"/></g>'
  +'<path d="M128 70 L172 102" stroke-width="1.4" '+L+' opacity=".75"/><path d="M128 102 L146 89" stroke-width="1.4" '+L+' opacity=".75"/>'
  +'<path d="'+knot+'" stroke-width="1.8"'+d(200,.35)+'/>'
  +'</g></g></svg>';
