@@ -120,3 +120,74 @@ function tkdOwnerHomeV9(list){
    return '<button type="button" class="v9-quickbtn" onclick="'+on+'">'+q[1]+'</button>'}).join('')+'</div>'
  +'</div>';
 }
+
+/* ===== v10 홈 (17 현황판 · 흑단 골드) ===== */
+var TKD_BELT_ART='<svg class="v10-belt" viewBox="0 0 300 190" width="100%" height="100%" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g transform="translate(0 -14)"><defs><clipPath id="bandclip"><path d="M18 66 Q150 92 282 66 L282 96 Q150 122 18 96 Z"/></clipPath><linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff2c9" stop-opacity="0"/><stop offset=".5" stop-color="#fff2c9" stop-opacity=".35"/><stop offset="1" stop-color="#fff2c9" stop-opacity="0"/></linearGradient></defs><path d="M18 66 Q150 92 282 66 L282 96 Q150 122 18 96 Z" fill="#1e2024" fill-opacity=".9" stroke="#e8c789" stroke-width="1.4" style="--len:560;stroke-dasharray:560;animation:drawOnce 1.6s cubic-bezier(.4,0,.2,1) both"/><path d="M24 68 Q150 94 276 68" stroke="#e8c789" stroke-opacity=".55" stroke-dasharray="3 4" style="animation:fadeIn 1s .8s both"/><path d="M24 78 Q150 104 276 78" stroke="#e8c789" stroke-opacity=".35" stroke-dasharray="3 4" style="animation:fadeIn 1s .9s both"/><path d="M24 78 Q150 104 276 78" stroke="#e8c789" stroke-opacity=".55" stroke-dasharray="3 4" style="animation:fadeIn 1s .8s both"/><path d="M24 88 Q150 114 276 88" stroke="#e8c789" stroke-opacity=".35" stroke-dasharray="3 4" style="animation:fadeIn 1s .9s both"/><g clip-path="url(#bandclip)"><rect x="40" y="50" width="70" height="80" fill="url(#shine)" style="animation:sheen 6s 2s infinite ease-in-out"/></g><g transform="translate(0 12)"><g style="transform-origin:146px 104px;animation:swayL 4.2s 0s infinite ease-in-out"><path d="M138 104 C134 124 124 146 108 176 L130 183 C143 154 151 128 155 106 Z" fill="#1e2024" fill-opacity=".92" stroke="#e8c789" stroke-width="1.4" style="--len:300;stroke-dasharray:300;animation:drawOnce 1.4s 0.6s cubic-bezier(.4,0,.2,1) both"/><path d="M144 110 C140 130 131 152 119 178" stroke="#e8c789" stroke-opacity=".5" stroke-dasharray="3 4" style="animation:fadeIn 1s 1.4s both"/><g style="transform-origin:119px 180px;animation:tipL 4.2s 0.35s infinite ease-in-out"></g></g><g style="transform-origin:154px 104px;animation:swayR 4.2s 0.25s infinite ease-in-out"><path d="M162 104 C168 124 180 146 200 172 L180 182 C164 154 154 128 148 106 Z" fill="#1e2024" fill-opacity=".92" stroke="#e8c789" stroke-width="1.4" style="--len:300;stroke-dasharray:300;animation:drawOnce 1.4s 0.8s cubic-bezier(.4,0,.2,1) both"/><path d="M156 110 C162 130 172 152 190 176" stroke="#e8c789" stroke-opacity=".5" stroke-dasharray="3 4" style="animation:fadeIn 1s 1.4s both"/><g style="transform-origin:190px 178px;animation:tipR 4.2s 0.60s infinite ease-in-out"></g></g><g style="transform-origin:150px 88px;animation:breathe 4.2s infinite ease-in-out"><path d="M126 64 Q150 58 174 64 L176 108 Q150 114 124 108 Z" fill="#1e2024" stroke="#fff2c9" stroke-width="1.8" style="--len:200;stroke-dasharray:200;animation:drawOnce 1.2s .4s both"/><path d="M128 70 L172 102" stroke="#fff2c9" stroke-width="1.4" stroke-opacity=".8" style="--len:60;stroke-dasharray:60;animation:drawOnce .8s 1.1s both"/><path d="M128 102 L146 89" stroke="#fff2c9" stroke-width="1.4" stroke-opacity=".8" style="--len:30;stroke-dasharray:30;animation:drawOnce .6s 1.3s both"/></g></g></g></svg>';
+function tkdAbsentStreak(id,t){
+ var n=0,d=dateObj(t);
+ for(var i=0;i<21&&n<30;i++){
+  var ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  var x=student(id);var cls=true;try{cls=isClassDay(x,ds)}catch(e){}
+  if(cls){var s=attendanceStatus(ds,id);if(s==='absent')n++;else if(i>0)break;else break;}
+  d.setDate(d.getDate()-1);
+ }
+ return n;
+}
+function tkdUnpaidCount(){
+ try{return active().filter(function(x){return !paidFor(x)}).length}catch(e){return 0}
+}
+function tkdPromoSoonCount(list){
+ var n=0;list.forEach(function(x){var d=x.promotionDate;if(d){var dd=tkdDaysUntil(d);if(dd!==null&&dd<=31)n++;}});return n;
+}
+function tkdNewNoticeCount(){
+ try{var t=dateObj(today()).getTime();return (db.notices||[]).filter(function(n){var d=n.date?dateObj(n.date).getTime():0;return t-d<=14*864e5}).length}catch(e){return 0}
+}
+function tkdAbsRow(x,showGrade,t){
+ var st=tkdAbsentStreak(x.id,t);
+ return '<button type="button" class="v10-arow" onclick="openStudent('+x.id+')"><b>'+esc(x.name)+'</b>'+tkdBeltChip(x.belt)+(st>1?'<span class="v10-streak">'+st+'일째</span>':'')+'<span class="v10-grow"></span>'+(showGrade?'<span class="v10-mute">'+esc(tkdGradeOf(x))+'</span>':'')+'<span class="v9-chev" aria-hidden="true">›</span></button>';
+}
+function tkdOwnerHomeV10(list){
+ var t=today(),sched=list.filter(function(x){try{return isClassDay(x,t)}catch(e){return true}});
+ var pres=sched.filter(function(x){return attendanceStatus(t,x.id)==='present'}).length;
+ var absent=sched.filter(function(x){return attendanceStatus(t,x.id)==='absent'});
+ var left=Math.max(0,sched.length-pres-absent.length);
+ var d=dateObj(t),wd='일월화수목금토'[d.getDay()];
+ absent.sort(function(a,b){return tkdAbsentStreak(b.id,t)-tkdAbsentStreak(a.id,t)});
+ var big='<section class="v10-hero"><div class="v10-hero-art" aria-hidden="true">'+TKD_BELT_ART+'</div><div class="v10-hero-txt">'
+  +'<p class="v10-label">'+Number(t.slice(5,7))+'월 '+Number(t.slice(8,10))+'일 '+wd+'요일 출석</p>'
+  +(sched.length?'<b class="v10-big">'+pres+'<span>/'+sched.length+'</span></b><p class="v10-sub">'+(left?left+'명 남음':'모두 체크')+' · 결석 '+absent.length+'명</p>'
+   :'<b class="v10-big v10-big-sm">수업 없음</b><p class="v10-sub">오늘은 수업 일정이 없습니다</p>')
+  +'</div></section>';
+ var minis=role==='owner'
+  ?[['회비 미납',tkdUnpaidCount()+'명','warn',"navigate('dues')"],['승급 예정',tkdPromoSoonCount(list)+'명','acc',"navigate('promotions')"],['새 공지',tkdNewNoticeCount()+'건','',"navigate('notices')"]]
+  :[['관원',list.length+'명','',"navigate('students')"],['승급 예정',tkdPromoSoonCount(list)+'명','acc',"navigate('promotions')"],['새 공지',tkdNewNoticeCount()+'건','',"navigate('notices')"]];
+ var mini='<div class="v10-minis">'+minis.map(function(m){return '<button type="button" class="v10-mini" onclick="'+m[3]+'"><span>'+m[0]+'</span><b class="'+m[2]+'">'+m[1]+'</b></button>'}).join('')+'</div>';
+ var go="attendanceDate=today();attendanceSheet='전체';attendanceView='absent';navigate('attendance')";
+ var ab='';
+ if(absent.length){
+  var many=absent.length>4,cnt={};
+  absent.forEach(function(x){var g=tkdGradeOf(x);cnt[g]=(cnt[g]||0)+1});
+  ab='<section class="v9-card v10-card"><div class="v9-between v9-cardhead"><h3>오늘 결석 '+absent.length+'명</h3>'+(many?'':'<button type="button" class="v9-link" onclick="'+go+'">결석 관원 보기</button>')+'</div>'
+   +(many?'<p class="v10-note">연속 결석이 긴 관원부터 보여줍니다</p><div class="v10-sheetchips">'+Object.keys(cnt).map(function(g){return '<span>'+esc(g)+' <b>'+cnt[g]+'</b></span>'}).join('')+'</div>':'')
+   +absent.slice(0,4).map(function(x){return tkdAbsRow(x,true,t)}).join('')
+   +(many?'<button type="button" class="v10-more" onclick="'+go+'">나머지 '+(absent.length-4)+'명 모두 보기<span aria-hidden="true">›</span></button>':'')
+   +'</section>';
+ }
+ var sheets=tkdSheetOrder().map(function(g){
+  var rows=sched.filter(function(x){return tkdGradeOf(x)===g});if(!rows.length)return '';
+  var done=rows.filter(function(x){var s=attendanceStatus(t,x.id);return s==='present'||s==='absent'}).length,p=Math.round(done/rows.length*100);
+  return '<button type="button" class="v9-sheetrow" onclick="attendanceSheet=\''+g+'\';navigate(\'attendance\')"><span class="v9-sheetname">'+esc(g)+'</span><span class="v9-bar"><span style="width:'+p+'%" class="'+(done===rows.length?'full':'')+'"></span></span><span class="v9-count">'+done+'/'+rows.length+'</span></button>';
+ }).join('');
+ var watch=concerns().slice(0,5).map(function(o){
+  return '<button type="button" class="v9-watch" onclick="navigate(\'students\')"><span class="v9-grow"><b>'+esc(o.x.name)+'</b>'+tkdBeltChip(o.x.belt)+'</span><span class="v9-warn">주 '+o.week+'회, 월 '+o.month+'회 결석</span><span class="v9-chev" aria-hidden="true">›</span></button>'}).join('');
+ var quick=role==='owner'
+  ?[['invites','학부모 초대'],['approvals','가입 승인'],['notice','공지 작성'],['stats','운영 통계']]
+  :[['student','관원 등록'],['attendance','출결 관리'],['notice','공지 작성'],['stats','운영 통계']];
+ return '<div class="v9 v10-home">'+big+mini+ab
+ +(sheets?'<section class="v9-card v10-card"><div class="v9-between v9-cardhead"><h3>출석부 장별</h3><button type="button" class="v9-link" onclick="navigate(\'attendance\')">출결 체크</button></div>'+sheets+'</section>':'')
+ +(watch?'<section class="v9-card v10-card"><h3 class="v9-cardtitle">살펴볼 관원 '+concerns().length+'명</h3>'+watch+'<p class="v9-foot" style="margin-top:10px">주 2회 이상, 또는 5일반 월 6회와 3일반 월 4회 이상 결석</p></section>':'')
+ +'<div class="v9-quick">'+quick.map(function(q){
+   var on=q[0]==='notice'?'openNotice()':q[0]==='student'?'openStudent()':'navigate(\''+q[0]+'\')';
+   return '<button type="button" class="v9-quickbtn" onclick="'+on+'">'+q[1]+'</button>'}).join('')+'</div>'
+ +'</div>';
+}

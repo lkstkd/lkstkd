@@ -1,7 +1,7 @@
-const CACHE = 'lkstkd-pwa-v11';
+const CACHE = 'lkstkd-pwa-v12';
 const STATIC = [
   './offline.html','./icon-192.png','./icon-512.png','./manifest.webmanifest',
-  './assets/logo.png','./assets/login-bg-1.png','./assets/login-bg-2.png','./assets/login-bg-3.png',
+  './assets/logo.png','./assets/mark/base.png','./assets/mark/navy.png','./assets/mark/red.png','./assets/mark/yellow.png','./assets/mark/ring.png','./assets/mark/fist.png','./assets/login-bg-1.png','./assets/login-bg-2.png','./assets/login-bg-3.png',
   './assets/dobok-white.png','./assets/dobok-yellow.png','./assets/dobok-orange.png','./assets/dobok-purple.png','./assets/dobok-green.png',
   './assets/dobok-blue.png','./assets/dobok-brown.png','./assets/dobok-red.png','./assets/dobok-poom.png','./assets/dobok-black.png'
 ];
