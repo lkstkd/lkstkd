@@ -41,7 +41,7 @@ function tryFinish(){
  var ready=document.querySelector('#authroot .login-logo')||(!document.body.classList.contains('tkd-auth-pending')&&true);
  var authText=(document.getElementById('authroot')||{}).innerHTML;
  if(!ready&&!authText)return;
- var wait=MIN-(performance.now()-t0);
+ if(!reduce&&!window.__tlGoAt){setTimeout(tryFinish,60);return;}var wait=MIN-(performance.now()-(window.__tlGoAt||t0));
  if(wait>0){setTimeout(tryFinish,wait);return;}
  finishLaunch();
 }
