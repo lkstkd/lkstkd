@@ -1473,3 +1473,7 @@ html body:not(#_) .v9-timeline::before{left:19px;top:18px}
 }
 html body.tkd-dark:not(#_) .v9-mdel{color:#ff9c9d!important;border-color:rgba(255,156,157,.32)!important}
 html body:not(.tkd-dark):not(#_) .v9-chev{color:#7a818c!important}
+/* 밝기 전환 버튼: 아이콘 정중앙, 로그아웃 버튼과 같은 높이 */
+html body:not(#_) .topright .btn.tkd-theme-btn,html body:not(#_) .tkd-theme-btn{box-sizing:border-box!important;width:36px!important;min-width:36px!important;height:34px!important;padding:0!important;display:inline-grid!important;place-items:center!important;line-height:0!important}
+html body:not(#_) .tkd-theme-btn svg{width:18px;height:18px;margin:0!important}
+html body:not(#_) #modalhost :is(h2,h3){text-wrap:balance;word-break:keep-all}
