@@ -1464,3 +1464,12 @@ html body:not(#_) label.tkd-na select.field{background-image:none!important}
 /* 받은 띠 타임라인: 현재 띠 표시가 잘리지 않게 여백 */
 html body:not(#_) .v9-timeline{padding:8px 0 0 6px}
 html body:not(#_) .v9-timeline::before{left:19px;top:18px}
+/* v13 점검 수정 */
+@media (max-width:340px){
+ html body:not(#_) .v10-hero-art{width:180px;height:114px;top:18px;right:-40px;opacity:1}
+}
+@media (max-width:350px){
+ html body:not(#_) .v9-prow .v9-pdate{margin:6px 0 0!important;padding:0!important;text-align:left!important;align-items:flex-start!important}
+}
+html body.tkd-dark:not(#_) .v9-mdel{color:#ff9c9d!important;border-color:rgba(255,156,157,.32)!important}
+html body:not(.tkd-dark):not(#_) .v9-chev{color:#7a818c!important}
