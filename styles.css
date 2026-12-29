@@ -1457,3 +1457,10 @@ html body:not(#_) #tkd-bulk-preview{border:1px solid var(--p-line)!important;bor
 html body:not(#_) .toast{background:#151a22!important;color:#fff!important;border:1px solid transparent;z-index:3000}
 html body.tkd-dark:not(#_) .toast{background:#2a2d33!important;color:#f2efea!important;border-color:rgba(242,239,234,.14)!important;box-shadow:0 10px 30px rgba(0,0,0,.5)!important}
 html body:not(.tkd-dark):not(#_) .tkd-parent-day.tkd-parent-future{color:#8f96a1!important}
+/* 품·단 미취득: 관련 칸 흐리게 */
+html body:not(#_) label.tkd-na{color:var(--p-mute)}
+html body:not(#_) label.tkd-na .field{opacity:.55;cursor:not-allowed}
+html body:not(#_) label.tkd-na select.field{background-image:none!important}
+/* 받은 띠 타임라인: 현재 띠 표시가 잘리지 않게 여백 */
+html body:not(#_) .v9-timeline{padding:8px 0 0 6px}
+html body:not(#_) .v9-timeline::before{left:19px;top:18px}
