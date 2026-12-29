@@ -255,7 +255,7 @@ function tkdParentHomeV11(x,chooser){
  +(note?'<section class="v11-note"><p class="v11-note-l">사범님 한마디'+(news&&news.date?'<span>'+esc(tkdKoDate(news.date))+'</span>':'')+'</p><p class="v11-note-b">'+esc(note)+'</p></section>':'')
  +'<section class="v11-list">'
  +'<button type="button" class="v11-row" onclick="navigate(\'parentDues\')"><span class="v11-row-l">'+mon+'월 회비</span><b class="'+(paid?'ok':'warn')+'">'+(paid?'납부 완료':'미납')+'</b><span class="v9-chev" aria-hidden="true">›</span></button>'
- +(n?'<button type="button" class="v11-row" onclick="navigate(\'notices\')"><span class="v11-row-l">'+esc(n.title)+'</span><small>공지</small><span class="v9-chev" aria-hidden="true">›</span></button>':'')
+ +(typeof tkdPushRow==='function'?tkdPushRow():'')+(n?'<button type="button" class="v11-row" onclick="navigate(\'notices\')"><span class="v11-row-l">'+esc(n.title)+'</span><small>공지</small><span class="v9-chev" aria-hidden="true">›</span></button>':'')
  +'</section>'
  +'</div>';
 }

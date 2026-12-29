@@ -1,4 +1,4 @@
-const CACHE = 'lkstkd-pwa-v28';
+const CACHE = 'lkstkd-pwa-v29';
 const STATIC = [
   './offline.html','./icon-192.png','./icon-512.png','./manifest.webmanifest','./manifest-samsung.webmanifest',
   './assets/logo.png','./assets/mark/base.png','./assets/mark/navy.png','./assets/mark/red.png','./assets/mark/yellow.png','./assets/mark/ring.png','./assets/mark/fist.png','./assets/login-bg-1.png','./assets/login-bg-2.png','./assets/login-bg-3.png',
@@ -32,4 +32,21 @@ self.addEventListener('fetch', event => {
     return;
   }
   event.respondWith(fetch(request).catch(() => caches.match(request)));
+});
+// 도장 알림(웹 푸시): 공지·한마디가 오면 휴대폰 알림으로 보여주고, 누르면 앱을 엽니다.
+self.addEventListener('push', event => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch (_) { d = { body: event.data ? event.data.text() : '' }; }
+  event.waitUntil(self.registration.showNotification(d.title || '경희 이기성 태권도', {
+    body: d.body || '', tag: d.tag || undefined, renotify: !!d.tag,
+    icon: './icon-192.png', badge: './icon-192.png', data: { url: d.url || './' }
+  }));
+});
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const url = new URL((event.notification.data && event.notification.data.url) || './', self.registration.scope).href;
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const w of list) { if (w.url.startsWith(self.registration.scope) && 'focus' in w) { w.navigate && w.navigate(url).catch(() => {}); return w.focus(); } }
+    return self.clients.openWindow(url);
+  }));
 });
