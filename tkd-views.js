@@ -42,7 +42,7 @@ function tkdParentHomeV9(x,chooser){
  +'<section class="v9-child"><div class="v9-stage">'+tkdBeltFigure(x.belt,124)+'</div><div class="v9-child-text">'
  +(meta?'<p class="v9-meta">'+esc(meta)+'</p>':'')
  +'<h2 class="v9-name">'+esc(x.name)+'</h2>'
- +'<p class="v9-beltname">'+esc(x.belt||'띠 미입력')+(b?' '+esc(b.grade):'')+'</p>'
+ +'<p class="v9-beltname">'+esc(x.belt||'띠 미입력')+(tkdGradeRankText(x)?' · '+esc(tkdGradeRankText(x)):'')+'</p>'
  +(b&&b.poomsae?'<p class="v9-sub">지금 배우는 품새는 '+esc(b.poomsae)+'</p>':'')
  +'</div></section>'
  +(i>=0?'<section class="v9-ladder-wrap"><div class="v9-between"><span>흰띠에서 검정띠까지</span><b>'+(TKD_ORD[i]||(i+1))+' 번째 띠</b></div>'+tkdLadder(x.belt)+'</section>':'')
@@ -65,7 +65,7 @@ function tkdParentGrowthV9(x,history){
  var since=tkdSince(x.joined);
  var items=history.map(function(h,k){
   var name=h.after||h.before||'',bi=tkdBeltInfo(name),cur=k===0;
-  var title=h.detail?((h.after||'승급')+', '+h.detail+(h.detail.indexOf('급수 변경')>=0&&h.beforeGrade!==undefined?' ('+(h.beforeGrade||'미입력')+'급에서 '+(h.afterGrade||'미입력')+'급)':'')):((h.after||'승급')+(bi?' '+bi.grade:'')+' 승급');
+  var title=h.detail?((h.after||'승급')+', '+h.detail+(h.detail.indexOf('급수 변경')>=0&&h.beforeGrade!==undefined?' ('+(h.beforeGrade||'미입력')+'급에서 '+(h.afterGrade||'미입력')+'급)':'')):((h.after||'승급')+(h.afterGrade?' '+h.afterGrade+'급':'')+' 승급');
   var c=bi?bi.c:['#e6e4df','#e6e4df'];
   return '<li class="v9-tl'+(cur?' cur':'')+'"><span class="v9-tl-mark" aria-hidden="true" style="--b1:'+c[0]+';--b2:'+c[1]+'"></span>'
    +'<div class="v9-tl-body">'+'<div><p class="v9-tl-title">'+esc(title)+'</p><p class="v9-sub">'+esc(h.date?tkdKoDateY(h.date):'날짜 미입력')+(h.before&&h.after?', '+esc(h.before)+'에서 '+esc(h.after):'')+'</p></div></div></li>';
@@ -74,7 +74,7 @@ function tkdParentGrowthV9(x,history){
  return '<div class="v9">'
  +'<h2 class="v9-title">성장 기록</h2>'
  +'<p class="v9-lead">'+esc([since,i>=0?(TKD_ORD[i]||(i+1))+' 번째 띠를 맸어요':''].filter(Boolean).join(', '))+'</p>'
- +'<section class="v9-card v11-gcard"><div class="v11-gart" aria-hidden="true">'+tkdBeltArt(x.belt)+'</div><div class="v9-stagerow"><div><p class="v9-beltname">'+tkdBeltSwatch(x.belt)+esc(b?b.name:(x.belt||'띠 미입력'))+(b?' '+esc(b.grade):'')+(rank?', '+esc(rank):'')+'</p>'+(b&&b.poomsae?'<p class="v9-sub">품새 '+esc(b.poomsae)+'</p>':'')+'</div></div>'
+ +'<section class="v9-card v11-gcard"><div class="v11-gart" aria-hidden="true">'+tkdBeltArt(x.belt)+'</div><div class="v9-stagerow"><div><p class="v9-beltname">'+tkdBeltSwatch(x.belt)+esc(b?b.name:(x.belt||'띠 미입력'))+(tkdGradeRankText(x)?' · '+esc(tkdGradeRankText(x)):'')+'</p>'+(b&&b.poomsae?'<p class="v9-sub">품새 '+esc(b.poomsae)+'</p>':'')+'</div></div>'
  +(i>=0?'<div class="v9-between" style="margin-top:14px"><span>'+(next?'다음 목표 '+esc(next.name):'최고 단계')+'</span><span>'+esc(tkdKoDate(nd))+'</span></div>'+tkdLadder(x.belt):'')
  +'<dl class="v9-facts"><div><dt>최근 승급일</dt><dd>'+esc(tkdKoDate(x.lastPromotionDate||x.promotionDate)||'미입력')+'</dd></div><div><dt>다음 승급 예정</dt><dd>'+esc(tkdKoDate(nd))+'</dd></div><div><dt>다음 승품(단) 예정</dt><dd>'+esc(tkdKoDate(nextRankDate(x)))+'</dd></div><div><dt>입관일</dt><dd>'+esc(tkdKoDate(x.joined)||'미입력')+'</dd></div></dl>'
  +'</section>'
@@ -239,7 +239,7 @@ function tkdParentHomeV11(x,chooser){
  +'<section class="v11-hero"><div class="v11-hero-art" aria-hidden="true">'+tkdBeltArt(x.belt)+'</div>'
  +'<div class="v11-hero-txt">'+(meta?'<p class="v11-meta">'+esc(meta)+'</p>':'')
  +'<h2 class="v11-name">'+esc(x.name)+'</h2>'
- +'<p class="v11-belt-name">'+tkdBeltSwatch(x.belt)+'<b>'+esc(b?b.name:(x.belt||'띠 미입력'))+'</b>'+(b?'<span>'+esc(b.grade)+'</span>':'')+'</p>'
+ +'<p class="v11-belt-name">'+tkdBeltSwatch(x.belt)+'<b>'+esc(b?b.name:(x.belt||'띠 미입력'))+'</b>'+(tkdGradeRankText(x)?'<span>'+esc(tkdGradeRankText(x))+'</span>':'')+'</p>'
  +(b&&b.poomsae?'<p class="v11-poom">품새 '+esc(b.poomsae)+'</p>':'')
  +'</div>'
  +(i>=0?'<div class="v11-ladder"><div class="v11-ladder-head"><span>흰띠에서 검정띠까지</span><b>'+(i+1)+'<small> / 14</small></b></div>'+tkdLadder(x.belt)+'</div>':'')
@@ -259,3 +259,6 @@ function tkdParentHomeV11(x,chooser){
  +'</section>'
  +'</div>';
 }
+
+/* 관원 정보에 입력된 급수·품단 그대로 표시 (띠 기준표의 급 범위는 쓰지 않음) */
+function tkdGradeRankText(x){var g=Number(x&&x.gradeLevel),r=Number(x&&x.rankLevel);var a=[];if(g>0)a.push(g+'급');if(r>0)a.push(r+(x.rankKind==='단'?'단':'품'));return a.join(' · ');}
