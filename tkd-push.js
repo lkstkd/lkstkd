@@ -1,12 +1,12 @@
-/* 학부모 휴대폰 알림 (웹 푸시)
- - 학부모: [휴대폰 알림 받기] → 이 기기 구독 정보를 pushSubs/{내 uid} 에 저장
- - 관장·사범: 공지 등록, 관원 한마디(성장 메모) 저장 때 pushQueue 에 알림 한 건을 남김
- - 실제 발송은 GitHub Actions(.github/workflows/push.yml)가 몇 분마다 큐를 읽어 받는 사람을 정해 보냄
-   · 공지 → 연결된 학부모 전체 / 한마디 → 그 관원의 학부모만
- - 알림 공개키는 발송기가 처음 실행될 때 만들어 pushConfig/public 에 올림 */
+/* 학부모 휴대폰 알림 (웹 푸시) — 발송은 시그널랩 서버의 태권도 알림 입구(/tkd)가 맡음
+ - 학부모: [켜기] → 이 기기 구독 정보를 서버에 등록 (서버가 로그인 증표로 학부모·연결 자녀 확인)
+ - 관장·사범: 공지 등록, 관원 한마디(성장 메모) 저장 때 서버에 알림 요청 → 바로 발송
+   · 공지 → 연결된 학부모 전체 / 한마디 → 그 관원의 학부모만 */
 (function(){
  'use strict';
- var PUBKEY=null;
+ var PUBKEY=null,API='https://ip-172-26-0-233.tail0f60a0.ts.net:8443/tkd';try{API=localStorage.getItem('tkdPushApi')||API}catch(e){}
+ async function idToken(){var u=firebase.auth().currentUser;if(!u)throw Error('로그인 상태를 확인해 주세요.');return u.getIdToken()}
+ async function api(path,body){var r=await fetch(API+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});var j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Error(j.message||('알림 서버 응답 '+r.status));return j}
  function fs(){return window.firebase&&firebase.apps&&firebase.apps.length?firebase.firestore():null}
  function roleNow(){try{return role}catch(e){return null}}
  function dbNow(){try{return db}catch(e){return null}}
@@ -19,8 +19,7 @@
 
  async function publicKey(){
   if(PUBKEY)return PUBKEY;
-  var d=await fs().doc('pushConfig/public').get();
-  PUBKEY=d.exists?(d.data().key||null):null;
+  var j=await api('/key');PUBKEY=j.key||null;
   return PUBKEY;
  }
 
@@ -31,20 +30,15 @@
   try{var reg=await navigator.serviceWorker.ready;var sub=await reg.pushManager.getSubscription();return sub&&localStorage.getItem('tkdPushOn')==='1'?'on':'off'}catch(e){return 'off'}
  }
 
- async function saveSub(sub){
-  var me=uid();if(!me||!fs())throw Error('로그인 상태를 확인해 주세요.');
-  var ref=fs().doc('pushSubs/'+me),row=pick(sub);
-  await fs().runTransaction(async function(tx){
-   var snap=await tx.get(ref);var list=(snap.exists&&Array.isArray(snap.data().subs))?snap.data().subs:[];
-   list=list.filter(function(r){return r&&r.endpoint!==row.endpoint}).slice(-4);list.push(row); // 기기 최대 5대
-   tx.set(ref,{uid:me,subs:list,ua:navigator.userAgent.slice(0,120),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-  });
+ async function saveSub(sub,welcome){
+  if(!uid())throw Error('로그인 상태를 확인해 주세요.');
+  await api('/subscribe',{idToken:await idToken(),sub:pick(sub),welcome:!!welcome});
  }
 
  async function enable(){
   if(!supported()){if(isIOS()&&!installedApp())alert('아이폰은 홈 화면에 설치한 앱에서만 알림을 받을 수 있어요.\n사파리 공유 버튼 → 홈 화면에 추가 후, 설치한 앱에서 다시 눌러 주세요.');else alert('이 브라우저는 알림을 지원하지 않아요. 크롬이나 삼성 인터넷에서 열어 주세요.');return}
   var key=await publicKey().catch(function(){return null});
-  if(!key){alert('알림 준비가 아직 끝나지 않았어요. 잠시 후 다시 시도해 주세요.');return}
+  if(!key){alert('알림 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');return}
   var perm=await Notification.requestPermission();
   if(perm!=='granted'){alert(perm==='denied'?'알림이 차단되어 있어요. 휴대폰 설정 → 앱(또는 브라우저) → 알림에서 허용해 주세요.':'알림 허용을 눌러야 받을 수 있어요.');refreshUI();return}
   try{
@@ -52,7 +46,7 @@
    var sub=await reg.pushManager.getSubscription();
    if(sub&&localStorage.getItem('tkdPushKey')!==key){await sub.unsubscribe().catch(function(){});sub=null}
    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToU8(key)});
-   await saveSub(sub);
+   await saveSub(sub,true);
    localStorage.setItem('tkdPushOn','1');localStorage.setItem('tkdPushKey',key);
    window.toast&&toast('이 휴대폰으로 도장 알림을 받습니다.');
   }catch(e){console.error(e);alert('알림 켜기에 실패했어요: '+(e.message||e))}
@@ -62,9 +56,7 @@
  async function disable(){
   try{
    var reg=await navigator.serviceWorker.ready;var sub=await reg.pushManager.getSubscription();
-   var me=uid();
-   if(sub&&me&&fs()){var ep=sub.endpoint,ref=fs().doc('pushSubs/'+me);
-    await fs().runTransaction(async function(tx){var s=await tx.get(ref);if(!s.exists)return;tx.update(ref,{subs:(s.data().subs||[]).filter(function(r){return r.endpoint!==ep}),updatedAt:firebase.firestore.FieldValue.serverTimestamp()})});}
+   if(sub&&uid())await api('/unsubscribe',{idToken:await idToken(),endpoint:sub.endpoint}).catch(function(){});
    if(sub)await sub.unsubscribe();
   }catch(e){console.warn(e)}
   localStorage.removeItem('tkdPushOn');window.toast&&toast('이 휴대폰 알림을 껐습니다.');refreshUI();
@@ -96,9 +88,11 @@
 
  /* ── 관장·사범: 알림 한 건 남기기 (실패해도 저장은 그대로) ── */
  async function queue(item){
-  try{var me=uid();if(!me||!fs()||!['owner','coach'].includes(roleNow()))return;
-   await fs().collection('pushQueue').add(Object.assign({by:me,byRole:roleNow(),createdAt:firebase.firestore.FieldValue.serverTimestamp()},item));
-  }catch(e){console.warn('알림 예약 실패',e)}
+  try{if(!uid()||!['owner','coach'].includes(roleNow()))return;
+   if(item.type==='note'){try{var x=student(Number(item.studentId));if(x)item.studentName=x.name}catch(e){}}
+   var j=await api('/notify',Object.assign({idToken:await idToken()},item));
+   if(j&&j.parents)window.toast&&setTimeout(function(){toast('학부모 '+j.parents+'명에게 알림을 보냈습니다.')},1200);
+  }catch(e){console.warn('알림 보내기 실패',e)}
  }
  window.tkdPushQueue=queue;
  function noteOf(id){try{var x=student(Number(id));return x?String(x.note||''):''}catch(e){return ''}}
