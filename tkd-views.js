@@ -261,4 +261,4 @@ function tkdParentHomeV11(x,chooser){
 }
 
 /* 관원 정보에 입력된 급수·품단 그대로 표시 (띠 기준표의 급 범위는 쓰지 않음) */
-function tkdGradeRankText(x){var g=Number(x&&x.gradeLevel),r=Number(x&&x.rankLevel);var a=[];if(g>0)a.push(g+'급');if(r>0)a.push(r+(x.rankKind==='단'?'단':'품'));return a.join(' · ');}
+function tkdGradeRankText(x){var g=Number(x&&x.gradeLevel),r=Number(x&&x.rankLevel);var a=[];if(r>0)a.push(r+(x.rankKind==='단'?'단':'품'));if(g>0)a.push(g+'급');return a.join(' · ');}
