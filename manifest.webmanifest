@@ -26,6 +26,10 @@
     {
       "platform": "webapp",
       "url": "https://lkstkd.github.io/lkstkd/manifest.webmanifest"
+    },
+    {
+      "platform": "webapp",
+      "url": "https://lkstkd.github.io/lkstkd/manifest-dark.webmanifest"
     }
   ]
 }
