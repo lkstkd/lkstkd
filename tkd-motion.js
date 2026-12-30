@@ -26,7 +26,8 @@ function finishLaunch(){
   if(panel)panel.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:420,delay:220,easing:EASE,fill:'backwards'});
   var bgs=document.getElementById('authroot');
   if(bgs)bgs.animate([{opacity:0},{opacity:1}],{duration:500,easing:'ease-out'});
-  launch.animate([{backgroundColor:'rgba(255,255,255,1)'},{backgroundColor:'rgba(255,255,255,0)'}],{duration:420,easing:'ease-out',fill:'forwards'});
+  var bc=document.documentElement.classList.contains('tkd-boot-dark')?'16,17,19':'255,255,255';
+  launch.animate([{backgroundColor:'rgba('+bc+',1)'},{backgroundColor:'rgba('+bc+',0)'}],{duration:420,easing:'ease-out',fill:'forwards'});
   var mv=box.animate([{transform:'none'},{transform:'translate('+dx+'px,'+dy+'px) scale('+s+')'}],{duration:640,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
   mv.onfinish=function(){img.style.visibility='';launch.remove();};
  }else{

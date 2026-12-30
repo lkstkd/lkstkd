@@ -1512,3 +1512,24 @@ html body:not(#_) .v12-set-out .v11-row-l,html body:not(#_) .v12-set-out .tkd-se
 html body:not(#_) .v12-set-foot{margin:18px 0 4px!important;text-align:center;font-size:12px;color:var(--p-mute)}
 /* 학부모 머리 줄: 밝기·로그아웃은 설정 탭으로 옮겨 숨김 */
 html body.tkd-parent-mode:not(#_) .topright #tkd-theme-btn,html body.tkd-parent-mode:not(#_) .topright button[onclick^="logoutDemo"]{display:none!important}
+/* ===== v13 어두운 화면을 고른 사용자: 실행·로그인·등록 화면도 어둡게 ===== */
+html.tkd-boot-dark body:not(#_):not(#__) #authroot:not(:empty){background:#101113!important;color:#f2efea!important}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot .authpanel,html.tkd-boot-dark body:not(#_):not(#__) #authroot .authpanel.branded-auth.auth-login-view{background-color:#101113!important;color:#f2efea!important}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot .authpanel.branded-auth.auth-login-view{background-image:linear-gradient(rgba(16,17,19,.62),rgba(16,17,19,.62)),url("./assets/login-bg-1.png"),url("./assets/login-bg-2.png"),url("./assets/login-bg-3.png")!important;background-position:0 0,right top,right bottom,left bottom!important;background-size:100% 100%,min(60%,240px) auto,min(59%,240px) auto,min(30%,130px) auto!important;background-repeat:no-repeat!important}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot h1,html.tkd-boot-dark body:not(#_):not(#__) #authroot h2,html.tkd-boot-dark body:not(#_):not(#__) #authroot h3{color:#f2efea!important}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot h1 span[style*="1755bc"]{color:#86a8ff!important}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot h1 span[style*="d92838"]{color:#ff7078!important}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot p,html.tkd-boot-dark body:not(#_):not(#__) #authroot label,html.tkd-boot-dark body:not(#_):not(#__) #authroot small,html.tkd-boot-dark body:not(#_):not(#__) #authroot .authhint{color:#c4c0b9!important}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot .tkd-role-tab{background:#16181b!important;border-color:rgba(242,239,234,.14)!important;color:#c4c0b9!important}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot .tkd-role-tab.active{background:#e8c789!important;border-color:#e8c789!important;color:#1d1608!important}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot .field,html.tkd-boot-dark body:not(#_):not(#__) #authroot input:not([type=checkbox]):not([type=radio]),html.tkd-boot-dark body:not(#_):not(#__) #authroot select,html.tkd-boot-dark body:not(#_):not(#__) #authroot textarea{background:#16181b!important;border-color:rgba(242,239,234,.14)!important;color:#f2efea!important;-webkit-text-fill-color:#f2efea}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot ::placeholder{color:#8f8c85!important;-webkit-text-fill-color:#8f8c85}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #16181b inset!important;-webkit-text-fill-color:#f2efea!important}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot select option{background:#191c20;color:#f2efea}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot .auth-field-icon{color:#9a978f!important}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot .btn:not(.secondary):not(.ghost),html.tkd-boot-dark body:not(#_):not(#__) #authroot .auth-login-button{background:#e8c789!important;border-color:#e8c789!important;color:#1d1608!important}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot .btn.secondary,html.tkd-boot-dark body:not(#_):not(#__) #authroot .btn.ghost{background:#16181b!important;border:1px solid rgba(242,239,234,.16)!important;color:#f2efea!important}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot .auth-signup,html.tkd-boot-dark body:not(#_):not(#__) #authroot .auth-test-panel{background:#16181b!important;border-color:rgba(242,239,234,.12)!important;color:#c4c0b9!important}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot a{color:#e8c789!important}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot input[type=checkbox]{accent-color:#e8c789}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot .authhint{background:#16181b!important;border:1px solid rgba(232,199,137,.22)!important;color:#c4c0b9!important}
