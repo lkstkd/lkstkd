@@ -73,14 +73,14 @@
  /* 학부모 홈의 알림 카드: 종 아이콘 + 설명 + 켜기/끄기 스위치 */
  var BELL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>';
  var TEXT={
-  on:['휴대폰 알림 켜짐','공지와 아이 한마디가 이 휴대폰으로 와요'],
-  off:['휴대폰 알림','공지와 아이 한마디를 바로 받아요'],
+  on:['휴대폰 알림','켜짐 · 공지와 한마디가 이 휴대폰으로 와요'],
+  off:['휴대폰 알림','꺼짐 · 공지와 한마디를 바로 받아 보세요'],
   blocked:['알림이 차단되어 있어요','휴대폰 설정에서 이 앱의 알림을 허용해 주세요'],
   'ios-install':['홈 화면에 설치하면 알림을 받아요','사파리 공유 버튼 → 홈 화면에 추가'],
   busy:['알림 설정 중','잠시만 기다려 주세요']};
- window.tkdPushRow=function(){return '<section class="tkd-push-card" data-state="off"><span class="tkd-push-ico">'+BELL+'</span>'
+ window.tkdPushRow=function(){return '<div class="v11-row tkd-push-card v12-set-row" data-state="off"><span class="tkd-push-ico">'+BELL+'</span>'
   +'<span class="tkd-push-txt"><b data-push-label>휴대폰 알림</b><small data-push-sub>공지와 아이 한마디를 바로 받아요</small></span>'
-  +'<button type="button" class="tkd-push-sw" role="switch" aria-checked="false" aria-label="휴대폰 알림" onclick="tkdPushToggle()"><i></i></button></section>'};
+  +'<button type="button" class="tkd-push-sw" role="switch" aria-checked="false" aria-label="휴대폰 알림" onclick="tkdPushToggle()"><i></i></button></div>'};
  function paint(st){
   document.querySelectorAll('.tkd-push-card').forEach(function(c){var t=TEXT[st]||TEXT.off;c.dataset.state=st;c.hidden=st==='unsupported';
    c.querySelector('[data-push-label]').textContent=t[0];c.querySelector('[data-push-sub]').textContent=t[1];

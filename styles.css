@@ -1495,3 +1495,20 @@ html body:not(#_) .tkd-push-sw:focus-visible{outline:2px solid var(--p-acc);outl
 html body:not(#_) .tkd-push-card[data-state=blocked] .tkd-push-sw,html body:not(#_) .tkd-push-card[data-state=ios-install] .tkd-push-sw{opacity:.55}
 html body.tkd-dark:not(#_) .tkd-push-sw[aria-checked=true] i{background:#1a1a1c}
 html body:not(#_) .tkd-push-txt small{text-wrap:balance}
+/* ===== v12 학부모 설정 탭 ===== */
+html body:not(#_) .v12-set{gap:8px!important}
+html body:not(#_) .v12-set .v9-headline{margin-bottom:6px!important}
+html body:not(#_) .v12-set-sec{margin:14px 4px 2px!important;font-size:12.5px;color:var(--p-mute)}
+html body:not(#_) .v12-set-row{min-height:60px!important;gap:14px!important;padding:0 16px!important;border-radius:0!important;background:transparent!important;border:0!important}
+html body:not(#_) .v12-set-row+.v12-set-row{border-top:1px solid var(--p-line)!important}
+html body:not(#_) .v12-set-row .tkd-set-ico,html body:not(#_) .v12-set-row .tkd-push-ico{flex:none;display:grid;place-items:center;width:24px!important;height:24px!important;border-radius:0!important;background:transparent!important;color:var(--p-ink2)}
+html body:not(#_) .v12-set-row.tkd-push-card[data-state=on] .tkd-push-ico{color:var(--p-acc)!important;background:transparent!important}
+html body:not(#_) .v12-set-row.tkd-push-card[data-state=blocked] .tkd-push-ico{color:var(--p-warn)!important}
+html body:not(#_) .v12-set-row .v11-row-l,html body:not(#_) .v12-set-row .tkd-push-txt{flex:1;min-width:0;font-size:15.5px;color:var(--p-ink);white-space:normal}
+html body:not(#_) .v12-set-row .tkd-push-txt b{font-size:15.5px;font-weight:500}
+html body:not(#_) .v12-set-row .v11-row-l small,html body:not(#_) .v12-set-row .tkd-push-txt small{display:block;margin-top:2px;font-size:12px;color:var(--p-mute);line-height:1.4}
+html body:not(#_) .v12-set-val{flex:none;max-width:52%;font-size:13.5px!important;color:var(--p-ink2)!important;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body:not(#_) .v12-set-out .v11-row-l,html body:not(#_) .v12-set-out .tkd-set-ico{color:var(--p-warn)!important}
+html body:not(#_) .v12-set-foot{margin:18px 0 4px!important;text-align:center;font-size:12px;color:var(--p-mute)}
+/* 학부모 머리 줄: 밝기·로그아웃은 설정 탭으로 옮겨 숨김 */
+html body.tkd-parent-mode:not(#_) .topright #tkd-theme-btn,html body.tkd-parent-mode:not(#_) .topright button[onclick^="logoutDemo"]{display:none!important}

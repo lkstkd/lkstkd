@@ -257,9 +257,42 @@ function tkdParentHomeV11(x,chooser){
  +'<button type="button" class="v11-row" onclick="navigate(\'parentDues\')"><span class="v11-row-l">'+mon+'월 회비</span><b class="'+(paid?'ok':'warn')+'">'+(paid?'납부 완료':'미납')+'</b><span class="v9-chev" aria-hidden="true">›</span></button>'
  +(n?'<button type="button" class="v11-row" onclick="navigate(\'notices\')"><span class="v11-row-l">'+esc(n.title)+'</span><small>공지</small><span class="v9-chev" aria-hidden="true">›</span></button>':'')
  +'</section>'
- +(typeof tkdPushRow==='function'?tkdPushRow():'')
  +'</div>';
 }
 
 /* 관원 정보에 입력된 급수·품단 그대로 표시 (띠 기준표의 급 범위는 쓰지 않음) */
 function tkdGradeRankText(x){var g=Number(x&&x.gradeLevel),r=Number(x&&x.rankLevel);var a=[];if(r>0)a.push(r+(x.rankKind==='단'?'단':'품'));if(g>0)a.push(g+'급');return a.join(' · ');}
+
+/* ===== v12 학부모 설정 탭: 알림·화면·앱·계정 ===== */
+function tkdSetIco(d){return '<span class="tkd-set-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg></span>'}
+var TKD_SET_I={
+ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/>',
+ child:'<circle cx="12" cy="7" r="3"/><path d="M8 21v-5.5a4 4 0 0 1 8 0V21M9 15.5h6"/>',
+ out:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/>'};
+function tkdParentSettingsV12(x){
+ var kids=(typeof linkedChildren==='function'?linkedChildren():[]).map(function(id){var c=student(id);return c?c.name:''}).filter(Boolean);
+ var me=(currentAccount&&(currentAccount.name||currentAccount.displayName))||'보호자';
+ var dark=typeof tkdThemeDark==='function'?tkdThemeDark():true;
+ var installed=!!window.__tkdApp;
+ var ver=(document.querySelector('meta[name=tkd-version]')||{}).content||'';
+ var sw=function(on,fn,label){return '<button type="button" class="tkd-push-sw" role="switch" aria-checked="'+(on?'true':'false')+'" aria-label="'+label+'" onclick="'+fn+'"><i></i></button>'};
+ return '<div class="v9 v12-set">'
+ +'<h2 class="v9-headline">설정</h2>'
+ +'<p class="v12-set-sec">알림</p><section class="v11-list">'
+ +(typeof tkdPushRow==='function'?tkdPushRow():'')
+ +'</section>'
+ +'<p class="v12-set-sec">화면</p><section class="v11-list">'
+ +'<div class="v11-row v12-set-row">'+tkdSetIco(TKD_SET_I.moon)+'<span class="v11-row-l">어두운 화면</span>'+sw(dark,"tkdToggleTheme();this.setAttribute('aria-checked',tkdThemeDark())",'어두운 화면')+'</div>'
+ +'</section>'
+ +(installed?'':'<p class="v12-set-sec">앱</p><section class="v11-list"><button type="button" class="v11-row v12-set-row" onclick="tkdOpenInstall&&tkdOpenInstall()">'+tkdSetIco(TKD_SET_I.phone)+'<span class="v11-row-l">홈 화면에 앱 설치<small>설치하면 앱처럼 열리고 알림도 받아요</small></span><span class="v9-chev" aria-hidden="true">›</span></button></section>')
+ +'<p class="v12-set-sec">계정</p><section class="v11-list">'
+ +'<div class="v11-row v12-set-row">'+tkdSetIco(TKD_SET_I.user)+'<span class="v11-row-l">내 계정</span><small class="v12-set-val">'+esc(me)+'</small></div>'
+ +'<div class="v11-row v12-set-row">'+tkdSetIco(TKD_SET_I.child)+'<span class="v11-row-l">연결된 자녀</span><small class="v12-set-val">'+esc(kids.join(', ')||'없음')+'</small></div>'
+ +'<button type="button" class="v11-row v12-set-row v12-set-out" onclick="logoutDemo()">'+tkdSetIco(TKD_SET_I.out)+'<span class="v11-row-l">로그아웃</span></button>'
+ +'</section>'
+ +'<p class="v12-set-foot">경희 이기성 태권도'+(ver?' · '+esc(ver):'')+'</p>'
+ +'</div>';
+}
