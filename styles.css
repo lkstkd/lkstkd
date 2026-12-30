@@ -1539,3 +1539,4 @@ html.tkd-boot-dark body:not(#_):not(#__) #authroot img.login-logo{content:url(".
 html.tkd-boot-dark body:not(#_):not(#__) img[src$="mark/base.png"]{content:url("./assets/mark/base-dark.png")}
 html.tkd-boot-dark body:not(#_):not(#__) img[src$="mark/ring.png"]{content:url("./assets/mark/ring-dark.png")}
 html.tkd-boot-dark body:not(#_):not(#__) img[src$="mark/navy.png"]{content:url("./assets/mark/navy-dark.png")}
+html.tkd-boot-dark body:not(#_):not(#__) #authroot .authpanel.branded-auth.auth-login-view{background-image:url("./assets/login-bg-1-dark.png"),url("./assets/login-bg-2-dark.png"),url("./assets/login-bg-3.png")!important}
