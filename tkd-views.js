@@ -276,7 +276,6 @@ function tkdParentSettingsV12(x){
  var kids=(typeof linkedChildren==='function'?linkedChildren():[]).map(function(id){var c=student(id);return c?c.name:''}).filter(Boolean);
  var me=(currentAccount&&(currentAccount.name||currentAccount.displayName))||'보호자';
  var dark=typeof tkdThemeDark==='function'?tkdThemeDark():true;
- var installed=!!window.__tkdApp;
  var ver=(document.querySelector('meta[name=tkd-version]')||{}).content||'';
  var sw=function(on,fn,label){return '<button type="button" class="tkd-push-sw" role="switch" aria-checked="'+(on?'true':'false')+'" aria-label="'+label+'" onclick="'+fn+'"><i></i></button>'};
  return '<div class="v9 v12-set">'
@@ -287,7 +286,6 @@ function tkdParentSettingsV12(x){
  +'<p class="v12-set-sec">화면</p><section class="v11-list">'
  +'<div class="v11-row v12-set-row">'+tkdSetIco(TKD_SET_I.moon)+'<span class="v11-row-l">어두운 화면</span>'+sw(dark,"tkdToggleTheme();this.setAttribute('aria-checked',tkdThemeDark())",'어두운 화면')+'</div>'
  +'</section>'
- +(installed?'':'<p class="v12-set-sec">앱</p><section class="v11-list"><button type="button" class="v11-row v12-set-row" onclick="tkdOpenInstall&&tkdOpenInstall()">'+tkdSetIco(TKD_SET_I.phone)+'<span class="v11-row-l">홈 화면에 앱 설치<small>설치하면 앱처럼 열리고 알림도 받아요</small></span><span class="v9-chev" aria-hidden="true">›</span></button></section>')
  +'<p class="v12-set-sec">계정</p><section class="v11-list">'
  +'<div class="v11-row v12-set-row">'+tkdSetIco(TKD_SET_I.user)+'<span class="v11-row-l">내 계정</span><small class="v12-set-val">'+esc(me)+'</small></div>'
  +'<div class="v11-row v12-set-row">'+tkdSetIco(TKD_SET_I.child)+'<span class="v11-row-l">연결된 자녀</span><small class="v12-set-val">'+esc(kids.join(', ')||'없음')+'</small></div>'
