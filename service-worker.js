@@ -1,4 +1,4 @@
-const CACHE = 'lkstkd-pwa-v38';
+const CACHE = 'lkstkd-pwa-v39';
 const STATIC = [
   './offline.html','./icon-192.png','./icon-512.png','./manifest.webmanifest','./manifest-samsung.webmanifest','./manifest-dark.webmanifest','./manifest-samsung-dark.webmanifest',
   './assets/logo.png','./assets/logo-dark.png','./assets/mark/base-dark.png','./assets/mark/ring-dark.png','./assets/mark/navy-dark.png','./assets/mark/red-dark.png','./assets/mark/yellow-dark.png','./assets/mark/fist-dark.png','./assets/mark/base.png','./assets/mark/navy.png','./assets/mark/red.png','./assets/mark/yellow.png','./assets/mark/ring.png','./assets/mark/fist.png','./assets/login-bg-1.png','./assets/login-bg-2.png','./assets/login-bg-3.png','./assets/login-bg-1-dark.png','./assets/login-bg-2-dark.png',
