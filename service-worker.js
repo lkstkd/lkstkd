@@ -1,7 +1,7 @@
-const CACHE = 'lkstkd-pwa-v40';
+const CACHE = 'lkstkd-pwa-v41';
 const STATIC = [
   './offline.html','./icon-192.png','./icon-512.png','./manifest.webmanifest','./manifest-samsung.webmanifest','./manifest-dark.webmanifest','./manifest-samsung-dark.webmanifest',
-  './assets/logo.png','./assets/logo-dark.png?v=39','./assets/mark/base-dark.png?v=39','./assets/mark/ring-dark.png?v=39','./assets/mark/navy-dark.png?v=39','./assets/mark/red-dark.png?v=39','./assets/mark/yellow-dark.png?v=39','./assets/mark/fist-dark.png?v=39','./assets/mark/base.png','./assets/mark/navy.png','./assets/mark/red.png','./assets/mark/yellow.png','./assets/mark/ring.png','./assets/mark/fist.png','./assets/login-bg-1.png','./assets/login-bg-2.png','./assets/login-bg-3.png','./assets/login-bg-1-dark.png?v=39','./assets/login-bg-2-dark.png?v=39',
+  './assets/logo.png','./assets/logo-dark.png?v=39','./assets/mark/base-dark.png?v=39','./assets/mark/ring-dark.png?v=39','./assets/mark/navy-dark.png?v=39','./assets/mark/red-dark.png?v=39','./assets/mark/yellow-dark.png?v=39','./assets/mark/fist-dark.png?v=39','./assets/mark/base.png','./assets/mark/navy.png','./assets/mark/red.png','./assets/mark/yellow.png','./assets/mark/ring.png','./assets/mark/fist.png','./assets/login-bg-1.png','./assets/login-bg-2.png','./assets/login-bg-3.png','./assets/login-bg-1-dark.png?v=39','./assets/login-bg-1-light.png?v=41','./assets/login-bg-2-light.png?v=41','./assets/login-bg-2-dark.png?v=39',
   './assets/dobok-white.png','./assets/dobok-yellow.png','./assets/dobok-orange.png','./assets/dobok-purple.png','./assets/dobok-green.png',
   './assets/dobok-blue.png','./assets/dobok-brown.png','./assets/dobok-red.png','./assets/dobok-poom.png','./assets/dobok-black.png'
 ];

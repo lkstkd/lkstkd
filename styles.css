@@ -1543,3 +1543,5 @@ html.tkd-boot-dark body:not(#_):not(#__) #authroot .authpanel.branded-auth.auth-
 html.tkd-boot-dark body:not(#_):not(#__) img[src$="mark/red.png"]{content:url("./assets/mark/red-dark.png?v=39")}
 html.tkd-boot-dark body:not(#_):not(#__) img[src$="mark/yellow.png"]{content:url("./assets/mark/yellow-dark.png?v=39")}
 html.tkd-boot-dark body:not(#_):not(#__) img[src$="mark/fist.png"]{content:url("./assets/mark/fist-dark.png?v=39")}
+/* v15 밝은 화면 로그인: 붓 자국을 어두운 화면과 같은 빨강·파랑(진하기 60%)으로 */
+html:not(.tkd-boot-dark) body:not(#_):not(#__) #authroot .authpanel.branded-auth.auth-login-view{background-image:url("./assets/login-bg-1-light.png?v=41"),url("./assets/login-bg-2-light.png?v=41"),url("./assets/login-bg-3.png")!important}
